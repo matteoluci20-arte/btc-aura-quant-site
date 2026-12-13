@@ -1,7 +1,7 @@
 {
   "meta": {
     "modelName": "BTC AURA QUANT",
-    "updatedAt": "2026-12-13T22:42:53Z",
+    "updatedAt": "2026-12-13T23:11:08Z",
     "lastClosedDate": "2026-12-12",
     "updatedDateIt": "12 Dic 2026",
     "btcStartPrice2020": 7195.24,
@@ -16,408 +16,489 @@
   "months": [
     {
       "ym": "2020-01",
-      "botRetPct": 54.262,
-      "btcCloseUsd": 9352.89
+      "botRetPct": 54.26,
+      "btcCloseUsd": 9352.89,
+      "isCurrentMonth": false
     },
     {
       "ym": "2020-02",
-      "botRetPct": -7.9233,
-      "btcCloseUsd": 8523.61
+      "botRetPct": -7.92,
+      "btcCloseUsd": 8523.61,
+      "isCurrentMonth": false
     },
     {
       "ym": "2020-03",
-      "botRetPct": 23.4536,
-      "btcCloseUsd": 6410.44
+      "botRetPct": 23.45,
+      "btcCloseUsd": 6410.44,
+      "isCurrentMonth": false
     },
     {
       "ym": "2020-04",
-      "botRetPct": 38.1321,
-      "btcCloseUsd": 8620.0
+      "botRetPct": 38.13,
+      "btcCloseUsd": 8620.0,
+      "isCurrentMonth": false
     },
     {
       "ym": "2020-05",
-      "botRetPct": 22.3355,
-      "btcCloseUsd": 9448.27
+      "botRetPct": 22.34,
+      "btcCloseUsd": 9448.27,
+      "isCurrentMonth": false
     },
     {
       "ym": "2020-06",
-      "botRetPct": -19.7819,
-      "btcCloseUsd": 9138.55
+      "botRetPct": -19.78,
+      "btcCloseUsd": 9138.55,
+      "isCurrentMonth": false
     },
     {
       "ym": "2020-07",
-      "botRetPct": 37.0468,
-      "btcCloseUsd": 11335.46
+      "botRetPct": 37.05,
+      "btcCloseUsd": 11335.46,
+      "isCurrentMonth": false
     },
     {
       "ym": "2020-08",
-      "botRetPct": 4.7366,
-      "btcCloseUsd": 11649.51
+      "botRetPct": 4.74,
+      "btcCloseUsd": 11649.51,
+      "isCurrentMonth": false
     },
     {
       "ym": "2020-09",
-      "botRetPct": -24.1082,
-      "btcCloseUsd": 10776.59
+      "botRetPct": -24.11,
+      "btcCloseUsd": 10776.59,
+      "isCurrentMonth": false
     },
     {
       "ym": "2020-10",
-      "botRetPct": 76.7171,
-      "btcCloseUsd": 13791.0
+      "botRetPct": 76.72,
+      "btcCloseUsd": 13791.0,
+      "isCurrentMonth": false
     },
     {
       "ym": "2020-11",
-      "botRetPct": 90.9066,
-      "btcCloseUsd": 19695.87
+      "botRetPct": 90.91,
+      "btcCloseUsd": 19695.87,
+      "isCurrentMonth": false
     },
     {
       "ym": "2020-12",
-      "botRetPct": 74.415,
-      "btcCloseUsd": 28923.63
+      "botRetPct": 74.42,
+      "btcCloseUsd": 28923.63,
+      "isCurrentMonth": false
     },
     {
       "ym": "2021-01",
-      "botRetPct": -6.5383,
-      "btcCloseUsd": 33092.98
+      "botRetPct": -6.54,
+      "btcCloseUsd": 33092.98,
+      "isCurrentMonth": false
     },
     {
       "ym": "2021-02",
-      "botRetPct": 73.7515,
-      "btcCloseUsd": 45135.66
+      "botRetPct": 73.75,
+      "btcCloseUsd": 45135.66,
+      "isCurrentMonth": false
     },
     {
       "ym": "2021-03",
-      "botRetPct": 27.3878,
-      "btcCloseUsd": 58740.55
+      "botRetPct": 27.39,
+      "btcCloseUsd": 58740.55,
+      "isCurrentMonth": false
     },
     {
       "ym": "2021-04",
-      "botRetPct": -10.3878,
-      "btcCloseUsd": 57694.27
+      "botRetPct": -10.39,
+      "btcCloseUsd": 57694.27,
+      "isCurrentMonth": false
     },
     {
       "ym": "2021-05",
-      "botRetPct": -11.5779,
-      "btcCloseUsd": 37253.81
+      "botRetPct": -11.58,
+      "btcCloseUsd": 37253.81,
+      "isCurrentMonth": false
     },
     {
       "ym": "2021-06",
-      "botRetPct": 2.9664,
-      "btcCloseUsd": 35045.0
+      "botRetPct": 2.97,
+      "btcCloseUsd": 35045.0,
+      "isCurrentMonth": false
     },
     {
       "ym": "2021-07",
-      "botRetPct": 42.8803,
-      "btcCloseUsd": 41461.83
+      "botRetPct": 42.88,
+      "btcCloseUsd": 41461.83,
+      "isCurrentMonth": false
     },
     {
       "ym": "2021-08",
-      "botRetPct": 23.2168,
-      "btcCloseUsd": 47100.89
+      "botRetPct": 23.22,
+      "btcCloseUsd": 47100.89,
+      "isCurrentMonth": false
     },
     {
       "ym": "2021-09",
-      "botRetPct": -36.5113,
-      "btcCloseUsd": 43824.1
+      "botRetPct": -36.51,
+      "btcCloseUsd": 43824.1,
+      "isCurrentMonth": false
     },
     {
       "ym": "2021-10",
-      "botRetPct": 42.4724,
-      "btcCloseUsd": 61299.8
+      "botRetPct": 42.47,
+      "btcCloseUsd": 61299.8,
+      "isCurrentMonth": false
     },
     {
       "ym": "2021-11",
-      "botRetPct": 2.8569,
-      "btcCloseUsd": 56950.56
+      "botRetPct": 2.86,
+      "btcCloseUsd": 56950.56,
+      "isCurrentMonth": false
     },
     {
       "ym": "2021-12",
-      "botRetPct": 16.8378,
-      "btcCloseUsd": 46216.93
+      "botRetPct": 16.84,
+      "btcCloseUsd": 46216.93,
+      "isCurrentMonth": false
     },
     {
       "ym": "2022-01",
-      "botRetPct": 10.4054,
-      "btcCloseUsd": 38466.9
+      "botRetPct": 10.41,
+      "btcCloseUsd": 38466.9,
+      "isCurrentMonth": false
     },
     {
       "ym": "2022-02",
-      "botRetPct": -22.9821,
-      "btcCloseUsd": 43160.0
+      "botRetPct": -22.98,
+      "btcCloseUsd": 43160.0,
+      "isCurrentMonth": false
     },
     {
       "ym": "2022-03",
-      "botRetPct": -3.4164,
-      "btcCloseUsd": 45510.34
+      "botRetPct": -3.42,
+      "btcCloseUsd": 45510.34,
+      "isCurrentMonth": false
     },
     {
       "ym": "2022-04",
-      "botRetPct": -0.4848,
-      "btcCloseUsd": 37630.8
+      "botRetPct": -0.48,
+      "btcCloseUsd": 37630.8,
+      "isCurrentMonth": false
     },
     {
       "ym": "2022-05",
-      "botRetPct": 12.1799,
-      "btcCloseUsd": 31801.04
+      "botRetPct": 12.18,
+      "btcCloseUsd": 31801.04,
+      "isCurrentMonth": false
     },
     {
       "ym": "2022-06",
-      "botRetPct": 22.0861,
-      "btcCloseUsd": 19942.21
+      "botRetPct": 22.09,
+      "btcCloseUsd": 19942.21,
+      "isCurrentMonth": false
     },
     {
       "ym": "2022-07",
-      "botRetPct": 3.3234,
-      "btcCloseUsd": 23293.32
+      "botRetPct": 3.32,
+      "btcCloseUsd": 23293.32,
+      "isCurrentMonth": false
     },
     {
       "ym": "2022-08",
-      "botRetPct": -17.5495,
-      "btcCloseUsd": 20050.02
+      "botRetPct": -17.55,
+      "btcCloseUsd": 20050.02,
+      "isCurrentMonth": false
     },
     {
       "ym": "2022-09",
-      "botRetPct": -26.3698,
-      "btcCloseUsd": 19422.61
+      "botRetPct": -26.37,
+      "btcCloseUsd": 19422.61,
+      "isCurrentMonth": false
     },
     {
       "ym": "2022-10",
-      "botRetPct": -4.8659,
-      "btcCloseUsd": 20490.74
+      "botRetPct": -4.87,
+      "btcCloseUsd": 20490.74,
+      "isCurrentMonth": false
     },
     {
       "ym": "2022-11",
-      "botRetPct": -12.3187,
-      "btcCloseUsd": 17163.64
+      "botRetPct": -12.32,
+      "btcCloseUsd": 17163.64,
+      "isCurrentMonth": false
     },
     {
       "ym": "2022-12",
-      "botRetPct": -23.8968,
-      "btcCloseUsd": 16542.4
+      "botRetPct": -23.9,
+      "btcCloseUsd": 16542.4,
+      "isCurrentMonth": false
     },
     {
       "ym": "2023-01",
-      "botRetPct": 106.4067,
-      "btcCloseUsd": 23125.13
+      "botRetPct": 106.41,
+      "btcCloseUsd": 23125.13,
+      "isCurrentMonth": false
     },
     {
       "ym": "2023-02",
-      "botRetPct": 0.1392,
-      "btcCloseUsd": 23141.57
+      "botRetPct": 0.14,
+      "btcCloseUsd": 23141.57,
+      "isCurrentMonth": false
     },
     {
       "ym": "2023-03",
-      "botRetPct": 15.1101,
-      "btcCloseUsd": 28465.36
+      "botRetPct": 15.11,
+      "btcCloseUsd": 28465.36,
+      "isCurrentMonth": false
     },
     {
       "ym": "2023-04",
-      "botRetPct": -6.8536,
-      "btcCloseUsd": 29233.21
+      "botRetPct": -6.85,
+      "btcCloseUsd": 29233.21,
+      "isCurrentMonth": false
     },
     {
       "ym": "2023-05",
-      "botRetPct": -16.5353,
-      "btcCloseUsd": 27210.35
+      "botRetPct": -16.54,
+      "btcCloseUsd": 27210.35,
+      "isCurrentMonth": false
     },
     {
       "ym": "2023-06",
-      "botRetPct": 10.2879,
-      "btcCloseUsd": 30472.0
+      "botRetPct": 10.29,
+      "btcCloseUsd": 30472.0,
+      "isCurrentMonth": false
     },
     {
       "ym": "2023-07",
-      "botRetPct": -8.3515,
-      "btcCloseUsd": 29232.25
+      "botRetPct": -8.35,
+      "btcCloseUsd": 29232.25,
+      "isCurrentMonth": false
     },
     {
       "ym": "2023-08",
-      "botRetPct": 11.3159,
-      "btcCloseUsd": 25940.78
+      "botRetPct": 11.32,
+      "btcCloseUsd": 25940.78,
+      "isCurrentMonth": false
     },
     {
       "ym": "2023-09",
-      "botRetPct": -2.7234,
-      "btcCloseUsd": 26962.56
+      "botRetPct": -2.72,
+      "btcCloseUsd": 26962.56,
+      "isCurrentMonth": false
     },
     {
       "ym": "2023-10",
-      "botRetPct": 55.778,
-      "btcCloseUsd": 34639.77
+      "botRetPct": 55.78,
+      "btcCloseUsd": 34639.77,
+      "isCurrentMonth": false
     },
     {
       "ym": "2023-11",
-      "botRetPct": 14.3845,
-      "btcCloseUsd": 37723.96
+      "botRetPct": 14.38,
+      "btcCloseUsd": 37723.96,
+      "isCurrentMonth": false
     },
     {
       "ym": "2023-12",
-      "botRetPct": 18.5915,
-      "btcCloseUsd": 42283.58
+      "botRetPct": 18.59,
+      "btcCloseUsd": 42283.58,
+      "isCurrentMonth": false
     },
     {
       "ym": "2024-01",
-      "botRetPct": -0.8653,
-      "btcCloseUsd": 42580.0
+      "botRetPct": -0.87,
+      "btcCloseUsd": 42580.0,
+      "isCurrentMonth": false
     },
     {
       "ym": "2024-02",
-      "botRetPct": 72.769,
-      "btcCloseUsd": 61130.98
+      "botRetPct": 72.77,
+      "btcCloseUsd": 61130.98,
+      "isCurrentMonth": false
     },
     {
       "ym": "2024-03",
-      "botRetPct": 25.6558,
-      "btcCloseUsd": 71280.01
+      "botRetPct": 25.66,
+      "btcCloseUsd": 71280.01,
+      "isCurrentMonth": false
     },
     {
       "ym": "2024-04",
-      "botRetPct": -10.1898,
-      "btcCloseUsd": 60672.0
+      "botRetPct": -10.19,
+      "btcCloseUsd": 60672.0,
+      "isCurrentMonth": false
     },
     {
       "ym": "2024-05",
-      "botRetPct": -0.4483,
-      "btcCloseUsd": 67540.01
+      "botRetPct": -0.45,
+      "btcCloseUsd": 67540.01,
+      "isCurrentMonth": false
     },
     {
       "ym": "2024-06",
-      "botRetPct": 0.0533,
-      "btcCloseUsd": 62772.01
+      "botRetPct": 0.05,
+      "btcCloseUsd": 62772.01,
+      "isCurrentMonth": false
     },
     {
       "ym": "2024-07",
-      "botRetPct": -4.8679,
-      "btcCloseUsd": 64628.0
+      "botRetPct": -4.87,
+      "btcCloseUsd": 64628.0,
+      "isCurrentMonth": false
     },
     {
       "ym": "2024-08",
-      "botRetPct": -29.2123,
-      "btcCloseUsd": 58973.99
+      "botRetPct": -29.21,
+      "btcCloseUsd": 58973.99,
+      "isCurrentMonth": false
     },
     {
       "ym": "2024-09",
-      "botRetPct": -5.3089,
-      "btcCloseUsd": 63327.59
+      "botRetPct": -5.31,
+      "btcCloseUsd": 63327.59,
+      "isCurrentMonth": false
     },
     {
       "ym": "2024-10",
-      "botRetPct": 9.0713,
-      "btcCloseUsd": 70292.01
+      "botRetPct": 9.07,
+      "btcCloseUsd": 70292.01,
+      "isCurrentMonth": false
     },
     {
       "ym": "2024-11",
-      "botRetPct": 66.913,
-      "btcCloseUsd": 96407.99
+      "botRetPct": 66.91,
+      "btcCloseUsd": 96407.99,
+      "isCurrentMonth": false
     },
     {
       "ym": "2024-12",
-      "botRetPct": -11.9481,
-      "btcCloseUsd": 93576.0
+      "botRetPct": -11.95,
+      "btcCloseUsd": 93576.0,
+      "isCurrentMonth": false
     },
     {
       "ym": "2025-01",
-      "botRetPct": -13.2311,
-      "btcCloseUsd": 102429.56
+      "botRetPct": -13.23,
+      "btcCloseUsd": 102429.56,
+      "isCurrentMonth": false
     },
     {
       "ym": "2025-02",
-      "botRetPct": -0.6939,
-      "btcCloseUsd": 84349.94
+      "botRetPct": -0.69,
+      "btcCloseUsd": 84349.94,
+      "isCurrentMonth": false
     },
     {
       "ym": "2025-03",
-      "botRetPct": 1.6542,
-      "btcCloseUsd": 82550.01
+      "botRetPct": 1.65,
+      "btcCloseUsd": 82550.01,
+      "isCurrentMonth": false
     },
     {
       "ym": "2025-04",
-      "botRetPct": 17.7083,
-      "btcCloseUsd": 94172.0
+      "botRetPct": 17.71,
+      "btcCloseUsd": 94172.0,
+      "isCurrentMonth": false
     },
     {
       "ym": "2025-05",
-      "botRetPct": 20.2377,
-      "btcCloseUsd": 104591.88
+      "botRetPct": 20.24,
+      "btcCloseUsd": 104591.88,
+      "isCurrentMonth": false
     },
     {
       "ym": "2025-06",
-      "botRetPct": -7.4895,
-      "btcCloseUsd": 107146.5
+      "botRetPct": -7.49,
+      "btcCloseUsd": 107146.5,
+      "isCurrentMonth": false
     },
     {
       "ym": "2025-07",
-      "botRetPct": 16.1442,
-      "btcCloseUsd": 115764.08
+      "botRetPct": 16.14,
+      "btcCloseUsd": 115764.08,
+      "isCurrentMonth": false
     },
     {
       "ym": "2025-08",
-      "botRetPct": -2.0846,
-      "btcCloseUsd": 108246.35
+      "botRetPct": -2.08,
+      "btcCloseUsd": 108246.35,
+      "isCurrentMonth": false
     },
     {
       "ym": "2025-09",
-      "botRetPct": -14.4062,
-      "btcCloseUsd": 114048.93
+      "botRetPct": -14.41,
+      "btcCloseUsd": 114048.93,
+      "isCurrentMonth": false
     },
     {
       "ym": "2025-10",
-      "botRetPct": -8.3648,
-      "btcCloseUsd": 109608.01
+      "botRetPct": -8.36,
+      "btcCloseUsd": 109608.01,
+      "isCurrentMonth": false
     },
     {
       "ym": "2025-11",
-      "botRetPct": 16.5695,
-      "btcCloseUsd": 90360.0
+      "botRetPct": 16.57,
+      "btcCloseUsd": 90360.0,
+      "isCurrentMonth": false
     },
     {
       "ym": "2025-12",
-      "botRetPct": 2.0026,
-      "btcCloseUsd": 87648.22
+      "botRetPct": 2.0,
+      "btcCloseUsd": 87648.22,
+      "isCurrentMonth": false
     },
     {
       "ym": "2026-01",
-      "botRetPct": 8.2494,
-      "btcCloseUsd": 78741.09
+      "botRetPct": 8.25,
+      "btcCloseUsd": 78741.09,
+      "isCurrentMonth": false
     },
     {
       "ym": "2026-02",
-      "botRetPct": 11.7746,
-      "btcCloseUsd": 66973.26
+      "botRetPct": 11.77,
+      "btcCloseUsd": 66973.26,
+      "isCurrentMonth": false
     },
     {
       "ym": "2026-03",
-      "botRetPct": -31.6995,
-      "btcCloseUsd": 68284.48
+      "botRetPct": -31.7,
+      "btcCloseUsd": 68284.48,
+      "isCurrentMonth": false
     },
     {
       "ym": "2026-04",
-      "botRetPct": 31.8057,
-      "btcCloseUsd": 76346.57
+      "botRetPct": 31.81,
+      "btcCloseUsd": 76346.57,
+      "isCurrentMonth": false
     },
     {
       "ym": "2026-05",
-      "botRetPct": 6.0792,
-      "btcCloseUsd": 73674.39
+      "botRetPct": 6.08,
+      "btcCloseUsd": 73674.39,
+      "isCurrentMonth": false
     },
     {
       "ym": "2026-06",
-      "botRetPct": 18.7733,
-      "btcCloseUsd": 58624.71
+      "botRetPct": 18.77,
+      "btcCloseUsd": 58624.71,
+      "isCurrentMonth": false
     },
     {
       "ym": "2026-07",
-      "botRetPct": -11.4011,
-      "btcCloseUsd": 62887.88
+      "botRetPct": -11.4,
+      "btcCloseUsd": 62887.88,
+      "isCurrentMonth": false
     },
     {
       "ym": "2026-08",
-      "botRetPct": 59.9467,
-      "btcCloseUsd": 78581.29
+      "botRetPct": 59.95,
+      "btcCloseUsd": 78581.29,
+      "isCurrentMonth": false
     },
     {
       "ym": "2026-09",
-      "botRetPct": 14.2365,
-      "btcCloseUsd": 83623.6
+      "botRetPct": 14.24,
+      "btcCloseUsd": 83623.6,
+      "isCurrentMonth": false
     },
     {
       "ym": "2026-10",
@@ -434,7 +515,7 @@
     {
       "ym": "2026-12",
       "botRetPct": 11.7,
-      "btcCloseUsd": 47828.17,
+      "btcCloseUsd": 47625.38,
       "isCurrentMonth": true
     }
   ]
