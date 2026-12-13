@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="it" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTC AURA QUANT — Gestione Sistematica su Bitcoin</title>
+  <meta name="description" content="Gestione Sistematica Automatizzata su Bitcoin. Disciplina Matematica, Zero Emozioni. Dati mensili aggregati certificati e simulatore interattivo." />
+  <meta name="theme-color" content="#060913" />
+
+  <!-- BTC AURA QUANT Geometric Monogram AQ Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310B981'/%3E%3Cstop offset='100%25' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%23060913' stroke='url(%23g)' stroke-width='5'/%3E%3Cpath d='M22 72 L38 26 L54 72 M27 57 L49 57' stroke='%2310B981' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='68' cy='49' r='16' stroke='%236366F1' stroke-width='7' fill='none'/%3E%3Cpath d='M74 58 L84 72' stroke='%2310B981' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            aura: {
+              bg: '#060913',
+              surface: '#0B1120',
+              elevated: '#111A2E',
+              emerald: '#10B981',
+              coral: '#EF4444',
+              indigo: '#6366F1',
+              amber: '#F59E0B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- React 18 & Babel Standalone -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      background-color: #060913;
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(16, 185, 129, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.10) 0%, transparent 44%),
+        radial-gradient(circle at 50% 58%, rgba(16, 185, 129, 0.045) 0%, transparent 52%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .glass-card {
+      background: rgba(11, 17, 32, 0.80);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-hover {
+      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.7), 0 0 30px -8px rgba(16, 185, 129, 0.16);
+    }
+
+    .simple-guide-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.09) 0%, rgba(6, 182, 212, 0.08) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .gate-backdrop {
+      background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+                  radial-gradient(circle at 80% 30%, rgba(99, 102, 241, 0.16) 0%, transparent 45%),
+                  rgba(6, 9, 19, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    input[type="range"].aura-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10B981 0%, #6366F1 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].aura-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #10B981;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.7);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].aura-slider::-webkit-slider-thumb:hover { transform: scale(1.14); }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #060913; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="selection:bg-emerald-500/30 selection:text-emerald-200">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo, useRef, useEffect, useCallback } = React;
+
+    // =========================================================================
+    // EMBEDDED FALLBACK SNAPSHOT (AGGREGATED MONTHLY NAVS ONLY — ZERO TRADES)
+    // Automatically refreshed on load via fetch('./public-stats.json')
+    // =========================================================================
+    const FALLBACK_PUBLIC_STATS = {
+  "meta": {
+    "modelName": "BTC AURA QUANT",
+    "updatedAt": "2026-12-13T22:42:53Z",
+    "lastClosedDate": "2026-12-12",
+    "updatedDateIt": "12 Dic 2026",
+    "btcStartPrice2020": 7195.24,
+    "dataLagNote": "Dati mensili aggregati (NAV di chiusura periodo) · Aggiornamento automatico settimanale a tutela della proprietà intellettuale.",
+    "aggregateStats": {
+      "winRatePct": 30.2,
+      "winLossRatio": 8.6,
+      "profitFactor": 3.7,
+      "totalMonths": 84
+    }
+  },
+  "months": [
+    {
+      "ym": "2020-01",
+      "botRetPct": 54.262,
+      "btcCloseUsd": 9352.89
+    },
+    {
+      "ym": "2020-02",
+      "botRetPct": -7.9233,
+      "btcCloseUsd": 8523.61
+    },
+    {
+      "ym": "2020-03",
+      "botRetPct": 23.4536,
+      "btcCloseUsd": 6410.44
+    },
+    {
+      "ym": "2020-04",
+      "botRetPct": 38.1321,
+      "btcCloseUsd": 8620.0
+    },
+    {
+      "ym": "2020-05",
+      "botRetPct": 22.3355,
+      "btcCloseUsd": 9448.27
+    },
+    {
+      "ym": "2020-06",
+      "botRetPct": -19.7819,
+      "btcCloseUsd": 9138.55
+    },
+    {
+      "ym": "2020-07",
+      "botRetPct": 37.0468,
+      "btcCloseUsd": 11335.46
+    },
+    {
+      "ym": "2020-08",
+      "botRetPct": 4.7366,
+      "btcCloseUsd": 11649.51
+    },
+    {
+      "ym": "2020-09",
+      "botRetPct": -24.1082,
+      "btcCloseUsd": 10776.59
+    },
+    {
+      "ym": "2020-10",
+      "botRetPct": 76.7171,
+      "btcCloseUsd": 13791.0
+    },
+    {
+      "ym": "2020-11",
+      "botRetPct": 90.9066,
+      "btcCloseUsd": 19695.87
+    },
+    {
+      "ym": "2020-12",
+      "botRetPct": 74.415,
+      "btcCloseUsd": 28923.63
+    },
+    {
+      "ym": "2021-01",
+      "botRetPct": -6.5383,
+      "btcCloseUsd": 33092.98
+    },
+    {
+      "ym": "2021-02",
+      "botRetPct": 73.7515,
+      "btcCloseUsd": 45135.66
+    },
+    {
+      "ym": "2021-03",
+      "botRetPct": 27.3878,
+      "btcCloseUsd": 58740.55
+    },
+    {
+      "ym": "2021-04",
+      "botRetPct": -10.3878,
+      "btcCloseUsd": 57694.27
+    },
+    {
+      "ym": "2021-05",
+      "botRetPct": -11.5779,
+      "btcCloseUsd": 37253.81
+    },
+    {
+      "ym": "2021-06",
+      "botRetPct": 2.9664,
+      "btcCloseUsd": 35045.0
+    },
+    {
+      "ym": "2021-07",
+      "botRetPct": 42.8803,
+      "btcCloseUsd": 41461.83
+    },
+    {
+      "ym": "2021-08",
+      "botRetPct": 23.2168,
+      "btcCloseUsd": 47100.89
+    },
+    {
+      "ym": "2021-09",
+      "botRetPct": -36.5113,
+      "btcCloseUsd": 43824.1
+    },
+    {
+      "ym": "2021-10",
+      "botRetPct": 42.4724,
+      "btcCloseUsd": 61299.8
+    },
+    {
+      "ym": "2021-11",
+      "botRetPct": 2.8569,
+      "btcCloseUsd": 56950.56
+    },
+    {
+      "ym": "2021-12",
+      "botRetPct": 16.8378,
+      "btcCloseUsd": 46216.93
+    },
+    {
+      "ym": "2022-01",
+      "botRetPct": 10.4054,
+      "btcCloseUsd": 38466.9
+    },
+    {
+      "ym": "2022-02",
+      "botRetPct": -22.9821,
+      "btcCloseUsd": 43160.0
+    },
+    {
+      "ym": "2022-03",
+      "botRetPct": -3.4164,
+      "btcCloseUsd": 45510.34
+    },
+    {
+      "ym": "2022-04",
+      "botRetPct": -0.4848,
+      "btcCloseUsd": 37630.8
+    },
+    {
+      "ym": "2022-05",
+      "botRetPct": 12.1799,
+      "btcCloseUsd": 31801.04
+    },
+    {
+      "ym": "2022-06",
+      "botRetPct": 22.0861,
+      "btcCloseUsd": 19942.21
+    },
+    {
+      "ym": "2022-07",
+      "botRetPct": 3.3234,
+      "btcCloseUsd": 23293.32
+    },
+    {
+      "ym": "2022-08",
+      "botRetPct": -17.5495,
+      "btcCloseUsd": 20050.02
+    },
+    {
+      "ym": "2022-09",
+      "botRetPct": -26.3698,
+      "btcCloseUsd": 19422.61
+    },
+    {
+      "ym": "2022-10",
+      "botRetPct": -4.8659,
+      "btcCloseUsd": 20490.74
+    },
+    {
+      "ym": "2022-11",
+      "botRetPct": -12.3187,
+      "btcCloseUsd": 17163.64
+    },
+    {
+      "ym": "2022-12",
+      "botRetPct": -23.8968,
+      "btcCloseUsd": 16542.4
+    },
+    {
+      "ym": "2023-01",
+      "botRetPct": 106.4067,
+      "btcCloseUsd": 23125.13
+    },
+    {
+      "ym": "2023-02",
+      "botRetPct": 0.1392,
+      "btcCloseUsd": 23141.57
+    },
+    {
+      "ym": "2023-03",
+      "botRetPct": 15.1101,
+      "btcCloseUsd": 28465.36
+    },
+    {
+      "ym": "2023-04",
+      "botRetPct": -6.8536,
+      "btcCloseUsd": 29233.21
+    },
+    {
+      "ym": "2023-05",
+      "botRetPct": -16.5353,
+      "btcCloseUsd": 27210.35
+    },
+    {
+      "ym": "2023-06",
+      "botRetPct": 10.2879,
+      "btcCloseUsd": 30472.0
+    },
+    {
+      "ym": "2023-07",
+      "botRetPct": -8.3515,
+      "btcCloseUsd": 29232.25
+    },
+    {
+      "ym": "2023-08",
+      "botRetPct": 11.3159,
+      "btcCloseUsd": 25940.78
+    },
+    {
+      "ym": "2023-09",
+      "botRetPct": -2.7234,
+      "btcCloseUsd": 26962.56
+    },
+    {
+      "ym": "2023-10",
+      "botRetPct": 55.778,
+      "btcCloseUsd": 34639.77
+    },
+    {
+      "ym": "2023-11",
+      "botRetPct": 14.3845,
+      "btcCloseUsd": 37723.96
+    },
+    {
+      "ym": "2023-12",
+      "botRetPct": 18.5915,
+      "btcCloseUsd": 42283.58
+    },
+    {
+      "ym": "2024-01",
+      "botRetPct": -0.8653,
+      "btcCloseUsd": 42580.0
+    },
+    {
+      "ym": "2024-02",
+      "botRetPct": 72.769,
+      "btcCloseUsd": 61130.98
+    },
+    {
+      "ym": "2024-03",
+      "botRetPct": 25.6558,
+      "btcCloseUsd": 71280.01
+    },
+    {
+      "ym": "2024-04",
+      "botRetPct": -10.1898,
+      "btcCloseUsd": 60672.0
+    },
+    {
+      "ym": "2024-05",
+      "botRetPct": -0.4483,
+      "btcCloseUsd": 67540.01
+    },
+    {
+      "ym": "2024-06",
+      "botRetPct": 0.0533,
+      "btcCloseUsd": 62772.01
+    },
+    {
+      "ym": "2024-07",
+      "botRetPct": -4.8679,
+      "btcCloseUsd": 64628.0
+    },
+    {
+      "ym": "2024-08",
+      "botRetPct": -29.2123,
+      "btcCloseUsd": 58973.99
+    },
+    {
+      "ym": "2024-09",
+      "botRetPct": -5.3089,
+      "btcCloseUsd": 63327.59
+    },
+    {
+      "ym": "2024-10",
+      "botRetPct": 9.0713,
+      "btcCloseUsd": 70292.01
+    },
+    {
+      "ym": "2024-11",
+      "botRetPct": 66.913,
+      "btcCloseUsd": 96407.99
+    },
+    {
+      "ym": "2024-12",
+      "botRetPct": -11.9481,
+      "btcCloseUsd": 93576.0
+    },
+    {
+      "ym": "2025-01",
+      "botRetPct": -13.2311,
+      "btcCloseUsd": 102429.56
+    },
+    {
+      "ym": "2025-02",
+      "botRetPct": -0.6939,
+      "btcCloseUsd": 84349.94
+    },
+    {
+      "ym": "2025-03",
+      "botRetPct": 1.6542,
+      "btcCloseUsd": 82550.01
+    },
+    {
+      "ym": "2025-04",
+      "botRetPct": 17.7083,
+      "btcCloseUsd": 94172.0
+    },
+    {
+      "ym": "2025-05",
+      "botRetPct": 20.2377,
+      "btcCloseUsd": 104591.88
+    },
+    {
+      "ym": "2025-06",
+      "botRetPct": -7.4895,
+      "btcCloseUsd": 107146.5
+    },
+    {
+      "ym": "2025-07",
+      "botRetPct": 16.1442,
+      "btcCloseUsd": 115764.08
+    },
+    {
+      "ym": "2025-08",
+      "botRetPct": -2.0846,
+      "btcCloseUsd": 108246.35
+    },
+    {
+      "ym": "2025-09",
+      "botRetPct": -14.4062,
+      "btcCloseUsd": 114048.93
+    },
+    {
+      "ym": "2025-10",
+      "botRetPct": -8.3648,
+      "btcCloseUsd": 109608.01
+    },
+    {
+      "ym": "2025-11",
+      "botRetPct": 16.5695,
+      "btcCloseUsd": 90360.0
+    },
+    {
+      "ym": "2025-12",
+      "botRetPct": 2.0026,
+      "btcCloseUsd": 87648.22
+    },
+    {
+      "ym": "2026-01",
+      "botRetPct": 8.2494,
+      "btcCloseUsd": 78741.09
+    },
+    {
+      "ym": "2026-02",
+      "botRetPct": 11.7746,
+      "btcCloseUsd": 66973.26
+    },
+    {
+      "ym": "2026-03",
+      "botRetPct": -31.6995,
+      "btcCloseUsd": 68284.48
+    },
+    {
+      "ym": "2026-04",
+      "botRetPct": 31.8057,
+      "btcCloseUsd": 76346.57
+    },
+    {
+      "ym": "2026-05",
+      "botRetPct": 6.0792,
+      "btcCloseUsd": 73674.39
+    },
+    {
+      "ym": "2026-06",
+      "botRetPct": 18.7733,
+      "btcCloseUsd": 58624.71
+    },
+    {
+      "ym": "2026-07",
+      "botRetPct": -11.4011,
+      "btcCloseUsd": 62887.88
+    },
+    {
+      "ym": "2026-08",
+      "botRetPct": 59.9467,
+      "btcCloseUsd": 78581.29
+    },
+    {
+      "ym": "2026-09",
+      "botRetPct": 14.2365,
+      "btcCloseUsd": 83623.6
+    },
+    {
+      "ym": "2026-10",
+      "botRetPct": -1.65,
+      "btcCloseUsd": 77582.02,
+      "isCurrentMonth": false
+    },
+    {
+      "ym": "2026-11",
+      "botRetPct": 21.26,
+      "btcCloseUsd": 59612.76,
+      "isCurrentMonth": false
+    },
+    {
+      "ym": "2026-12",
+      "botRetPct": 11.7,
+      "btcCloseUsd": 47828.17,
+      "isCurrentMonth": true
+    }
+  ]
+};
+
+    const FLIP_50_SUMMARY = [
+      {
+        id: "band-20k-50k",
+        bandLabel: "Fascia 20k$ – 50k$",
+        subtitle: "Ciclo di Espansione Strutturale",
+        totalAccounts: 40,
+        burnedPct: 25.0,
+        aliveAccounts: 30,
+        alivePct: 75.0,
+        totalInvestedEur: 2000,
+        totalValueTodayEur: 58160,
+        avgPer50Eur: 1454
+      },
+      {
+        id: "band-50k-80k",
+        bandLabel: "Fascia 50k$ – 80k$",
+        subtitle: "Fascia Intermedia",
+        isCurrentBand: true,
+        totalAccounts: 31,
+        burnedPct: 58.1,
+        aliveAccounts: 13,
+        alivePct: 41.9,
+        totalInvestedEur: 1550,
+        totalValueTodayEur: 17544,
+        avgPer50Eur: 566
+      },
+      {
+        id: "band-over-80k",
+        bandLabel: "Fascia > 80k$",
+        subtitle: "Fase di Massima Compressione",
+        totalAccounts: 30,
+        burnedPct: 63.3,
+        aliveAccounts: 11,
+        alivePct: 36.7,
+        totalInvestedEur: 1500,
+        totalValueTodayEur: 8236,
+        avgPer50Eur: 275
+      },
+      {
+        id: "band-2026-ytd",
+        bandLabel: "Solo 2026 YTD",
+        subtitle: "Performance Anno in Corso",
+        isYtdHighlight: true,
+        totalAccounts: 16,
+        burnedPct: 43.8,
+        aliveAccounts: 9,
+        alivePct: 56.2,
+        totalInvestedEur: 800,
+        totalValueTodayEur: 5852,
+        avgPer50Eur: 366
+      }
+    ];
+
+    const CAPITAL_CHIPS = [500, 1000, 2500, 5000, 10000, 25000, 50000];
+    const MONTH_NAMES = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
+
+    // =========================================================================
+    // FORMATTING HELPERS (ITALIAN LOCALE)
+    // =========================================================================
+    function formatEur(val, decimals = 0) {
+      if (val === null || val === undefined || isNaN(val)) return "0 €";
+      return new Intl.NumberFormat("it-IT", {
+        style: "currency",
+        currency: "EUR",
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(val);
+    }
+
+    function formatCompactEur(val) {
+      if (val === null || val === undefined || isNaN(val)) return "0 €";
+      const absV = Math.abs(val);
+      if (absV >= 1000000) {
+        return new Intl.NumberFormat("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 2 }).format(val / 1000000) + "M €";
+      }
+      if (absV >= 10000) {
+        return new Intl.NumberFormat("it-IT", { minimumFractionDigits: 0, maximumFractionDigits: 1 }).format(val / 1000) + "k €";
+      }
+      return Math.round(val).toLocaleString("it-IT") + " €";
+    }
+
+    function formatCompactPct(val) {
+      if (val === null || val === undefined || isNaN(val)) return "0%";
+      const sign = val > 0 ? "+" : "";
+      const absV = Math.abs(val);
+      if (absV >= 10000) {
+        return sign + new Intl.NumberFormat("it-IT", { minimumFractionDigits: 0, maximumFractionDigits: 1 }).format(val / 1000) + "k%";
+      }
+      return sign + Math.round(val).toLocaleString("it-IT") + "%";
+    }
+
+    function formatUsd(val, decimals = 0) {
+      if (val === null || val === undefined || isNaN(val)) return "$0";
+      return "$" + new Intl.NumberFormat("it-IT", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(val);
+    }
+
+    function formatPct(val, decimals = 2, showPlus = true) {
+      if (val === null || val === undefined || isNaN(val)) return "0,00%";
+      const sign = showPlus && val > 0 ? "+" : "";
+      return sign + new Intl.NumberFormat("it-IT", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(val) + "%";
+    }
+
+    function formatYmLabel(ym) {
+      if (!ym || ym.length < 7) return ym || "";
+      const [y, m] = ym.split("-");
+      const mIdx = parseInt(m, 10) - 1;
+      return `${MONTH_NAMES[mIdx] || m} ${y}`;
+    }
+
+    function formatYmShort(ym) {
+      if (!ym || ym.length < 7) return ym || "";
+      const [y, m] = ym.split("-");
+      const mIdx = parseInt(m, 10) - 1;
+      return `${MONTH_NAMES[mIdx] || m} '${y.slice(2)}`;
+    }
+
+    // =========================================================================
+    // MONTHLY AGGREGATED NAV COMPOUNDING & HWM SIMULATOR (ANTI-REVERSE-ENG.)
+    // =========================================================================
+    function runMonthlyNavSimulation(statsData, { startYm, endYm, initialCapitalEur, performanceFeePct }) {
+      const months = statsData.months || [];
+      const feeRate = Math.max(0, Math.min(100, performanceFeePct)) / 100;
+      const btcStart2020 = (statsData.meta && statsData.meta.btcStartPrice2020) || 7195.24;
+
+      const filtered = months.filter((m) => m.ym >= startYm && m.ym <= endYm);
+
+      if (filtered.length === 0) {
+        return {
+          curve: [
+            {
+              ym: startYm,
+              label: formatYmLabel(startYm),
+              botRetMonthPct: 0,
+              botEquityEur: initialCapitalEur,
+              botReturnPct: 0,
+              btcEquityEur: initialCapitalEur,
+              btcReturnPct: 0,
+              alphaAdvantageEur: 0,
+              alphaAdvantagePct: 0,
+              botDrawdownPct: 0,
+              btcDrawdownPct: 0,
+              btcPriceUsd: btcStart2020,
+              hwmEur: initialCapitalEur,
+              isCurrentMonth: false
+            }
+          ],
+          kpis: {
+            initialCapitalEur,
+            finalCapitalEur: initialCapitalEur,
+            grossFinalCapitalEur: initialCapitalEur,
+            totalNetProfitEur: 0,
+            totalFeesPaidEur: 0,
+            totalReturnPct: 0,
+            btcFinalCapitalEur: initialCapitalEur,
+            btcTotalReturnPct: 0,
+            outperformancePct: 0,
+            cagrPct: 0,
+            btcCagrPct: 0,
+            maxDrawdownPct: 0,
+            btcMaxDrawdownPct: 0,
+            calmarRatio: 0,
+            positiveMonths: 0,
+            negativeMonths: 0,
+            totalMonths: 0,
+            bestMonthPct: 0,
+            bestMonthLabel: "-",
+            worstMonthPct: 0,
+            worstMonthLabel: "-",
+            yearsSpan: 1
+          }
+        };
+      }
+
+      // Base BTC price at start of selected window: previous month's close or btcStart2020
+      const firstIdxInAll = months.findIndex((m) => m.ym === filtered[0].ym);
+      const initialBtcPrice = firstIdxInAll > 0 ? months[firstIdxInAll - 1].btcCloseUsd : btcStart2020;
+
+      let netEquity = initialCapitalEur;
+      let grossEquity = initialCapitalEur;
+      let hwm = initialCapitalEur;
+      let totalFeesPaid = 0;
+
+      let botPeak = initialCapitalEur;
+      let btcPeak = initialCapitalEur;
+      let maxBotDdPct = 0;
+      let maxBtcDdPct = 0;
+
+      const curve = [
+        {
+          ym: "START",
+          label: `Inizio (${formatYmLabel(filtered[0].ym)})`,
+          botRetMonthPct: 0,
+          botEquityEur: initialCapitalEur,
+          botReturnPct: 0,
+          btcEquityEur: initialCapitalEur,
+          btcReturnPct: 0,
+          alphaAdvantageEur: 0,
+          alphaAdvantagePct: 0,
+          botDrawdownPct: 0,
+          btcDrawdownPct: 0,
+          btcPriceUsd: initialBtcPrice,
+          hwmEur: initialCapitalEur,
+          isCurrentMonth: false
+        }
+      ];
+
+      let bestMonth = filtered[0];
+      let worstMonth = filtered[0];
+      let positiveMonths = 0;
+
+      for (const m of filtered) {
+        const factor = 1.0 + m.botRetPct / 100.0;
+        grossEquity *= factor;
+        const eqBeforeFee = netEquity * factor;
+
+        if (feeRate > 0 && eqBeforeFee > hwm) {
+          const newProfit = eqBeforeFee - hwm;
+          const fee = newProfit * feeRate;
+          netEquity = eqBeforeFee - fee;
+          hwm = netEquity;
+          totalFeesPaid += fee;
+        } else {
+          netEquity = eqBeforeFee;
+        }
+
+        const botReturnPct = ((netEquity - initialCapitalEur) / initialCapitalEur) * 100.0;
+        const btcEquity = initialCapitalEur * (m.btcCloseUsd / initialBtcPrice);
+        const btcReturnPct = ((btcEquity - initialCapitalEur) / initialCapitalEur) * 100.0;
+
+        if (netEquity > botPeak) botPeak = netEquity;
+        if (btcEquity > btcPeak) btcPeak = btcEquity;
+
+        const botDdPct = ((netEquity - botPeak) / botPeak) * 100.0;
+        const btcDdPct = ((btcEquity - btcPeak) / btcPeak) * 100.0;
+
+        if (botDdPct < maxBotDdPct) maxBotDdPct = botDdPct;
+        if (btcDdPct < maxBtcDdPct) maxBtcDdPct = btcDdPct;
+
+        if (m.botRetPct > 0) positiveMonths += 1;
+        if (m.botRetPct > bestMonth.botRetPct) bestMonth = m;
+        if (m.botRetPct < worstMonth.botRetPct) worstMonth = m;
+
+        curve.push({
+          ym: m.ym,
+          label: formatYmLabel(m.ym) + (m.isCurrentMonth ? " (In corso)" : ""),
+          botRetMonthPct: m.botRetPct,
+          botEquityEur: netEquity,
+          botReturnPct,
+          btcEquityEur: btcEquity,
+          btcReturnPct,
+          alphaAdvantageEur: netEquity - btcEquity,
+          alphaAdvantagePct: botReturnPct - btcReturnPct,
+          botDrawdownPct: botDdPct,
+          btcDrawdownPct: btcDdPct,
+          btcPriceUsd: m.btcCloseUsd,
+          hwmEur: hwm,
+          isCurrentMonth: Boolean(m.isCurrentMonth)
+        });
+      }
+
+      const yearsSpan = filtered.length / 12.0;
+      const totalReturnPct = ((netEquity - initialCapitalEur) / initialCapitalEur) * 100.0;
+      const lastPt = curve[curve.length - 1];
+      const btcFinalCapitalEur = lastPt.btcEquityEur;
+      const btcTotalReturnPct = lastPt.btcReturnPct;
+
+      const cagrPct =
+        yearsSpan >= 0.9
+          ? (Math.pow(Math.max(0.01, netEquity / initialCapitalEur), 1 / yearsSpan) - 1) * 100
+          : totalReturnPct;
+
+      const btcCagrPct =
+        yearsSpan >= 0.9
+          ? (Math.pow(Math.max(0.01, btcFinalCapitalEur / initialCapitalEur), 1 / yearsSpan) - 1) * 100
+          : btcTotalReturnPct;
+
+      const calmarRatio = maxBotDdPct < 0 ? cagrPct / Math.abs(maxBotDdPct) : cagrPct;
+
+      return {
+        curve,
+        kpis: {
+          initialCapitalEur,
+          finalCapitalEur: netEquity,
+          grossFinalCapitalEur: grossEquity,
+          totalNetProfitEur: netEquity - initialCapitalEur,
+          totalFeesPaidEur: totalFeesPaid,
+          totalReturnPct,
+          btcFinalCapitalEur,
+          btcTotalReturnPct,
+          outperformancePct: totalReturnPct - btcTotalReturnPct,
+          cagrPct,
+          btcCagrPct,
+          maxDrawdownPct: maxBotDdPct,
+          btcMaxDrawdownPct: maxBtcDdPct,
+          calmarRatio,
+          positiveMonths,
+          negativeMonths: filtered.length - positiveMonths,
+          totalMonths: filtered.length,
+          bestMonthPct: bestMonth.botRetPct,
+          bestMonthLabel: formatYmLabel(bestMonth.ym),
+          worstMonthPct: worstMonth.botRetPct,
+          worstMonthLabel: formatYmLabel(worstMonth.ym),
+          yearsSpan
+        }
+      };
+    }
+
+    function buildMonthlyHeatmap(months) {
+      const yearsMap = new Map();
+      for (const m of months) {
+        const year = parseInt(m.ym.slice(0, 4), 10);
+        const mIdx = parseInt(m.ym.slice(5, 7), 10) - 1;
+        if (!yearsMap.has(year)) {
+          yearsMap.set(year, {
+            months: Array(12).fill(null),
+            isCurrentFlags: Array(12).fill(false),
+            yearFactor: 1.0
+          });
+        }
+        const row = yearsMap.get(year);
+        row.months[mIdx] = m.botRetPct;
+        row.isCurrentFlags[mIdx] = Boolean(m.isCurrentMonth);
+        row.yearFactor *= 1.0 + m.botRetPct / 100.0;
+      }
+
+      return Array.from(yearsMap.entries())
+        .sort((a, b) => a[0] - b[0])
+        .map(([year, d]) => ({
+          year,
+          months: d.months,
+          isCurrentFlags: d.isCurrentFlags,
+          yearTotalPct: (d.yearFactor - 1.0) * 100.0
+        }));
+    }
+
+    // =========================================================================
+    // SIMPLE GUIDE CALLOUT COMPONENT
+    // =========================================================================
+    function SimpleGuideBox({ title = "In parole semplici", children, className = "" }) {
+      return (
+        <div className={`simple-guide-box rounded-xl p-3.5 text-xs text-slate-200 leading-relaxed flex items-start gap-2.5 ${className}`}>
+          <span className="w-5 h-5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5 text-xs">
+            💡
+          </span>
+          <div>
+            <strong className="text-emerald-300 font-semibold">{title}: </strong>
+            <span className="text-slate-200/95">{children}</span>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // INTERACTIVE WELCOME GATE OVERLAY ("SEI GIÀ ESPERTO?")
+    // =========================================================================
+    function WelcomeGateModal({ onSelectProfile }) {
+      return (
+        <div className="fixed inset-0 z-[100] gate-backdrop flex items-center justify-center p-4 overflow-y-auto">
+          <div className="max-w-3xl w-full glass-card rounded-3xl p-6 sm:p-10 border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.85)] my-auto">
+            <div className="flex flex-col items-center text-center mb-8">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-indigo-500/25 border border-emerald-400/50 flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.3)] mb-4">
+                <span className="font-mono font-extrabold text-base text-emerald-400">AQ</span>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono uppercase tracking-wider mb-3">
+                BTC AURA QUANT · Esperienza Guidata
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Prima di iniziare: sei già esperto nel mondo del trading?
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-xl">
+                A seconda della tua risposta adatteremo automaticamente il linguaggio, gli esempi pratici e il livello di dettaglio dei dati.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <button
+                onClick={() => onSelectProfile("SIMPLE")}
+                className="group text-left p-6 rounded-2xl bg-[#070C18] hover:bg-emerald-500/[0.08] border border-white/10 hover:border-emerald-400/60 transition-all duration-200 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-xl">
+                      🎯
+                    </span>
+                    <span className="text-xs font-semibold text-emerald-400 group-hover:translate-x-1 transition-transform">
+                      Scegli →
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-white mb-1.5">
+                    No, parto da zero (Guida Semplice)
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                    Spiegazioni chiare in italiano quotidiano, esempi reali in Euro e zero gergo tecnico finanziario.
+                  </p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-white/[0.06] text-[11px] text-emerald-300 font-medium">
+                  Ideale per capire il sistema in 2 minuti
+                </div>
+              </button>
+
+              <button
+                onClick={() => onSelectProfile("PRO")}
+                className="group text-left p-6 rounded-2xl bg-[#070C18] hover:bg-indigo-500/[0.08] border border-white/10 hover:border-indigo-400/60 transition-all duration-200 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/35 flex items-center justify-center text-xl">
+                      📊
+                    </span>
+                    <span className="text-xs font-semibold text-indigo-400 group-hover:translate-x-1 transition-transform">
+                      Scegli →
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-white mb-1.5">
+                    Sì, conosco i mercati (Vista Quant)
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                    Focus su metriche istituzionali: CAGR, Max Drawdown comparato, Profit Factor, Asimmetria e High-Water Mark.
+                  </p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-white/[0.06] text-[11px] text-indigo-300 font-medium">
+                  Ideale per investitori esperti e partner
+                </div>
+              </button>
+            </div>
+
+            <div className="text-center">
+              <button
+                onClick={() => onSelectProfile("BOTH")}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs sm:text-sm text-slate-300 hover:text-white transition"
+              >
+                <span>✨ Mostrami la versione completa (Semplice + Quant insieme)</span>
+              </button>
+              <p className="mt-3 text-[11px] text-slate-500">
+                Potrai cambiare modalità in qualsiasi momento dalla barra superiore.
+              </p>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // INTERACTIVE DUAL CHART (MONTHLY NAV EQUITY CURVE + DRAWDOWN SUB-CHART)
+    // =========================================================================
+    function InteractiveMonthlyCharts({
+      curve,
+      compareBtc,
+      chartUnit,
+      useLogScale,
+      feePct,
+      showProDetails
+    }) {
+      const [hoverIdx, setHoverIdx] = useState(null);
+      const svgRef = useRef(null);
+      const ddSvgRef = useRef(null);
+
+      const width = 1040;
+      const height = 370;
+      const ddHeight = 144;
+      const padLeft = 88;
+      const padRight = 24;
+      const padTop = 26;
+      const padBottom = 36;
+
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+      const ddPlotH = ddHeight - 16 - 26;
+
+      const n = curve.length;
+
+      const getVal = useCallback(
+        (pt, isBtc) => {
+          if (chartUnit === "PCT") {
+            return isBtc ? pt.btcReturnPct : pt.botReturnPct;
+          }
+          return isBtc ? pt.btcEquityEur : pt.botEquityEur;
+        },
+        [chartUnit]
+      );
+
+      const { minVal, maxVal, yTicks } = useMemo(() => {
+        let minV = Infinity;
+        let maxV = -Infinity;
+        for (const pt of curve) {
+          const vBot = getVal(pt, false);
+          if (vBot < minV) minV = vBot;
+          if (vBot > maxV) maxV = vBot;
+          if (compareBtc) {
+            const vBtc = getVal(pt, true);
+            if (vBtc < minV) minV = vBtc;
+            if (vBtc > maxV) maxV = vBtc;
+          }
+        }
+        if (!isFinite(minV) || !isFinite(maxV)) {
+          minV = 0;
+          maxV = 1000;
+        }
+        if (minV === maxV) {
+          minV -= 10;
+          maxV += 10;
+        }
+        const steps = 4;
+        const ticks = [];
+
+        if (useLogScale && chartUnit === "EUR") {
+          const paddedMin = Math.max(50, minV * 0.88);
+          const paddedMax = Math.max(paddedMin * 2, maxV * 1.12);
+          const logMin = Math.log10(paddedMin);
+          const logMax = Math.log10(paddedMax);
+          for (let i = 0; i <= steps; i++) {
+            ticks.push(Math.pow(10, logMin + ((logMax - logMin) * i) / steps));
+          }
+          return { minVal: paddedMin, maxVal: paddedMax, yTicks: ticks };
+        } else if (useLogScale && chartUnit === "PCT") {
+          const minShift = Math.max(10, 100 + minV * 0.9);
+          const maxShift = Math.max(minShift * 1.5, 100 + maxV * 1.08);
+          const logMin = Math.log10(minShift);
+          const logMax = Math.log10(maxShift);
+          for (let i = 0; i <= steps; i++) {
+            ticks.push(Math.pow(10, logMin + ((logMax - logMin) * i) / steps) - 100);
+          }
+          return { minVal: minShift - 100, maxVal: maxShift - 100, yTicks: ticks };
+        } else {
+          const span = maxV - minV;
+          const paddedMin = chartUnit === "EUR" ? Math.max(0, minV - span * 0.05) : minV - span * 0.06;
+          const paddedMax = maxV + span * 0.06;
+          for (let i = 0; i <= steps; i++) {
+            ticks.push(paddedMin + ((paddedMax - paddedMin) * i) / steps);
+          }
+          return { minVal: paddedMin, maxVal: paddedMax, yTicks: ticks };
+        }
+      }, [curve, compareBtc, chartUnit, useLogScale, getVal]);
+
+      const mapX = useCallback(
+        (idx) => {
+          if (n <= 1) return padLeft + plotW / 2;
+          return padLeft + (idx / (n - 1)) * plotW;
+        },
+        [n, padLeft, plotW]
+      );
+
+      const mapY = useCallback(
+        (val) => {
+          if (useLogScale && chartUnit === "EUR" && minVal > 0 && maxVal > minVal) {
+            const safeVal = Math.max(minVal, val);
+            const ratio = (Math.log10(safeVal) - Math.log10(minVal)) / (Math.log10(maxVal) - Math.log10(minVal));
+            return padTop + plotH - ratio * plotH;
+          }
+          if (useLogScale && chartUnit === "PCT") {
+            const sMin = Math.max(10, 100 + minVal);
+            const sMax = Math.max(sMin * 1.2, 100 + maxVal);
+            const sVal = Math.max(sMin, 100 + val);
+            const ratio = (Math.log10(sVal) - Math.log10(sMin)) / (Math.log10(sMax) - Math.log10(sMin));
+            return padTop + plotH - ratio * plotH;
+          }
+          const ratio = (val - minVal) / (maxVal - minVal || 1);
+          return padTop + plotH - ratio * plotH;
+        },
+        [useLogScale, chartUnit, minVal, maxVal, padTop, plotH]
+      );
+
+      const minDd = useMemo(() => {
+        let m = -15;
+        for (const pt of curve) {
+          if (pt.botDrawdownPct < m) m = pt.botDrawdownPct;
+          if (compareBtc && pt.btcDrawdownPct < m) m = pt.btcDrawdownPct;
+        }
+        return Math.min(-10, m * 1.08);
+      }, [curve, compareBtc]);
+
+      const mapDdY = useCallback(
+        (ddPct) => {
+          const clamped = Math.min(0, Math.max(minDd, ddPct));
+          return 14 + (clamped / minDd) * ddPlotH;
+        },
+        [minDd, ddPlotH]
+      );
+
+      const { botLinePath, botAreaPath, btcLinePath, hwmLinePath, botDdLinePath, botDdAreaPath, btcDdLinePath } =
+        useMemo(() => {
+          if (n === 0) {
+            return { botLinePath: "", botAreaPath: "", btcLinePath: "", hwmLinePath: "", botDdLinePath: "", botDdAreaPath: "", btcDdLinePath: "" };
+          }
+          const botPts = curve.map((pt, i) => `${mapX(i).toFixed(1)},${mapY(getVal(pt, false)).toFixed(1)}`);
+          const btcPts = curve.map((pt, i) => `${mapX(i).toFixed(1)},${mapY(getVal(pt, true)).toFixed(1)}`);
+          const hwmPts = curve.map((pt, i) => `${mapX(i).toFixed(1)},${mapY(pt.hwmEur).toFixed(1)}`);
+
+          const botLine = "M " + botPts.join(" L ");
+          const baseBottom = (padTop + plotH).toFixed(1);
+          const botArea = `${botLine} L ${mapX(n - 1).toFixed(1)},${baseBottom} L ${mapX(0).toFixed(1)},${baseBottom} Z`;
+
+          const ddTop = (14).toFixed(1);
+          const botDdPts = curve.map((pt, i) => `${mapX(i).toFixed(1)},${mapDdY(pt.botDrawdownPct).toFixed(1)}`);
+          const btcDdPts = curve.map((pt, i) => `${mapX(i).toFixed(1)},${mapDdY(pt.btcDrawdownPct).toFixed(1)}`);
+          const botDdLine = "M " + botDdPts.join(" L ");
+          const botDdArea = `${botDdLine} L ${mapX(n - 1).toFixed(1)},${ddTop} L ${mapX(0).toFixed(1)},${ddTop} Z`;
+
+          return {
+            botLinePath: botLine,
+            botAreaPath: botArea,
+            btcLinePath: "M " + btcPts.join(" L "),
+            hwmLinePath: "M " + hwmPts.join(" L "),
+            botDdLinePath: botDdLine,
+            botDdAreaPath: botDdArea,
+            btcDdLinePath: "M " + btcDdPts.join(" L ")
+          };
+        }, [curve, n, mapX, mapY, mapDdY, getVal, padTop, plotH]);
+
+      const handlePointerMove = (e, refEl) => {
+        if (!refEl.current || n <= 1) return;
+        const rect = refEl.current.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const relX = ((clientX - rect.left) / rect.width) * width;
+        const ratio = Math.max(0, Math.min(1, (relX - padLeft) / plotW));
+        setHoverIdx(Math.round(ratio * (n - 1)));
+      };
+
+      const activeIdx = hoverIdx !== null && hoverIdx < n ? hoverIdx : n - 1;
+      const activePt = curve[activeIdx] || curve[curve.length - 1];
+
+      const xTickIndices = useMemo(() => {
+        if (n <= 1) return [0];
+        const count = Math.min(6, n);
+        const indices = [];
+        for (let i = 0; i < count; i++) {
+          indices.push(Math.round((i / (count - 1)) * (n - 1)));
+        }
+        return Array.from(new Set(indices));
+      }, [n]);
+
+      return (
+        <div className="space-y-4">
+          {/* HOVER TELEMETRY RIBBON */}
+          <div className="rounded-xl bg-[#070C18]/95 border border-white/10 p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+            <div className="flex items-center gap-3">
+              <div className="px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-mono text-xs font-semibold">
+                {activePt.label}
+              </div>
+              {activePt.ym !== "START" && (
+                <span className={`font-mono text-xs font-bold px-2 py-0.5 rounded ${activePt.botRetMonthPct >= 0 ? "bg-emerald-500/15 text-emerald-300" : "bg-rose-500/15 text-rose-300"}`}>
+                  Mese: {formatPct(activePt.botRetMonthPct, 2)}
+                </span>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm tabular-nums">
+              <div>
+                <span className="text-slate-400 text-xs block font-sans">
+                  Conto BTC AURA QUANT {feePct > 0 ? `(Netto ${feePct}% HWM)` : "(Lordo)"}
+                </span>
+                <span className="text-emerald-400 font-bold text-sm sm:text-base">
+                  {formatEur(activePt.botEquityEur, 0)}
+                </span>{" "}
+                <span className="text-emerald-300/90 text-xs">({formatPct(activePt.botReturnPct, 1)})</span>
+              </div>
+
+              {compareBtc && (
+                <div>
+                  <span className="text-slate-400 text-xs block font-sans">
+                    Bitcoin Fermo ({formatUsd(activePt.btcPriceUsd, 0)})
+                  </span>
+                  <span className="text-amber-400 font-semibold text-sm sm:text-base">
+                    {formatEur(activePt.btcEquityEur, 0)}
+                  </span>{" "}
+                  <span className="text-amber-300/80 text-xs">({formatPct(activePt.btcReturnPct, 1)})</span>
+                </div>
+              )}
+
+              {compareBtc && (
+                <div className="pl-3 border-l border-white/10">
+                  <span className="text-slate-400 text-xs block font-sans">Vantaggio Sistema</span>
+                  <span className={`font-bold text-sm sm:text-base ${activePt.alphaAdvantageEur >= 0 ? "text-indigo-400" : "text-rose-400"}`}>
+                    {activePt.alphaAdvantageEur >= 0 ? "+" : ""}
+                    {formatEur(activePt.alphaAdvantageEur, 0)}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* MAIN EQUITY CURVE SVG */}
+          <div className="relative rounded-2xl bg-[#070B16] border border-white/10 p-2 sm:p-4 overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-2 text-xs text-slate-400">
+              <div className="flex flex-wrap items-center gap-4">
+                <span className="inline-flex items-center gap-2 font-semibold text-slate-200">
+                  <span className="w-3 h-0.5 bg-emerald-400 inline-block rounded-full shadow-[0_0_8px_#10B981]"></span>
+                  Curva Mensile BTC AURA QUANT {feePct > 0 ? `(Netto HWM ${feePct}%)` : ""}
+                </span>
+                {compareBtc && (
+                  <span className="inline-flex items-center gap-2 font-medium text-amber-300/90">
+                    <span className="w-3 h-0.5 border-b-2 border-dashed border-amber-400 inline-block"></span>
+                    Bitcoin Buy &amp; Hold (Stesso Capitale)
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-[10px] text-slate-300">
+                  Scala {useLogScale ? "Logaritmica" : "Lineare"}
+                </span>
+              </div>
+            </div>
+
+            <svg
+              ref={svgRef}
+              viewBox={`0 0 ${width} ${height}`}
+              className="w-full h-[260px] sm:h-[345px] select-none cursor-crosshair overflow-visible"
+              onMouseMove={(e) => handlePointerMove(e, svgRef)}
+              onTouchMove={(e) => handlePointerMove(e, svgRef)}
+              onMouseLeave={() => setHoverIdx(null)}
+            >
+              <defs>
+                <linearGradient id="emeraldAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#10B981" stopOpacity="0.34" />
+                  <stop offset="65%" stopColor="#10B981" stopOpacity="0.07" />
+                  <stop offset="100%" stopColor="#10B981" stopOpacity="0.0" />
+                </linearGradient>
+                <linearGradient id="emeraldLineGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#34D399" />
+                  <stop offset="50%" stopColor="#10B981" />
+                  <stop offset="100%" stopColor="#6EE7B7" />
+                </linearGradient>
+              </defs>
+
+              {yTicks.map((tVal, i) => {
+                const y = mapY(tVal);
+                return (
+                  <g key={i}>
+                    <line x1={padLeft} y1={y} x2={width - padRight} y2={y} stroke="rgba(255,255,255,0.06)" strokeDasharray="4 4" />
+                    <text x={padLeft - 10} y={y + 4} textAnchor="end" fill="#94A3B8" fontSize="11" fontFamily="JetBrains Mono, monospace">
+                      {chartUnit === "EUR" ? formatCompactEur(tVal) : formatCompactPct(tVal)}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {xTickIndices.map((idx) => {
+                const pt = curve[idx];
+                if (!pt) return null;
+                const x = mapX(idx);
+                return (
+                  <g key={idx}>
+                    <line x1={x} y1={padTop} x2={x} y2={padTop + plotH} stroke="rgba(255,255,255,0.03)" />
+                    <text x={x} y={height - 8} textAnchor="middle" fill="#64748B" fontSize="11" fontFamily="JetBrains Mono, monospace">
+                      {pt.ym === "START" ? "Inizio" : formatYmShort(pt.ym)}
+                    </text>
+                  </g>
+                );
+              })}
+
+              <path d={botAreaPath} fill="url(#emeraldAreaGrad)" />
+              {feePct > 0 && chartUnit === "EUR" && (
+                <path d={hwmLinePath} fill="none" stroke="#818CF8" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.7" />
+              )}
+              {compareBtc && (
+                <path d={btcLinePath} fill="none" stroke="#F59E0B" strokeWidth="2.1" strokeDasharray="6 5" opacity="0.9" />
+              )}
+              <path d={botLinePath} fill="none" stroke="url(#emeraldLineGrad)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+
+              {activePt && (
+                <g>
+                  <line x1={mapX(activeIdx)} y1={padTop} x2={mapX(activeIdx)} y2={padTop + plotH} stroke="rgba(255,255,255,0.32)" strokeWidth="1" strokeDasharray="3 3" />
+                  {compareBtc && (
+                    <circle cx={mapX(activeIdx)} cy={mapY(getVal(activePt, true))} r="5" fill="#060913" stroke="#F59E0B" strokeWidth="2.5" />
+                  )}
+                  <circle cx={mapX(activeIdx)} cy={mapY(getVal(activePt, false))} r="6" fill="#10B981" stroke="#FFFFFF" strokeWidth="2.5" />
+                </g>
+              )}
+            </svg>
+          </div>
+
+          {/* SYNCHRONIZED MONTHLY DRAWDOWN SUB-CHART */}
+          {showProDetails && (
+            <div className="rounded-2xl bg-[#070B16]/90 border border-white/10 p-2 sm:p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs">
+                <div className="flex items-center gap-4">
+                  <span className="font-semibold text-slate-300 uppercase tracking-wider text-[11px]">
+                    Sotto-Grafico Drawdown Mensile (%) dai Massimi
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-indigo-300 text-[11px]">
+                    <span className="w-2.5 h-2.5 rounded-sm bg-indigo-500/40 border border-indigo-400 inline-block"></span>
+                    Sistema ({formatPct(activePt.botDrawdownPct, 1, false)})
+                  </span>
+                  {compareBtc && (
+                    <span className="inline-flex items-center gap-1.5 text-rose-400 text-[11px]">
+                      <span className="w-2.5 h-0.5 border-b-2 border-dashed border-rose-400 inline-block"></span>
+                      Bitcoin ({formatPct(activePt.btcDrawdownPct, 1, false)})
+                    </span>
+                  )}
+                </div>
+                <span className="text-[11px] text-slate-400 font-mono">
+                  0% = Sui massimi storici (High-Water Mark)
+                </span>
+              </div>
+
+              <svg
+                ref={ddSvgRef}
+                viewBox={`0 0 ${width} ${ddHeight}`}
+                className="w-full h-[105px] sm:h-[128px] select-none cursor-crosshair"
+                onMouseMove={(e) => handlePointerMove(e, ddSvgRef)}
+                onTouchMove={(e) => handlePointerMove(e, ddSvgRef)}
+                onMouseLeave={() => setHoverIdx(null)}
+              >
+                <defs>
+                  <linearGradient id="ddAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#6366F1" stopOpacity="0.05" />
+                    <stop offset="100%" stopColor="#6366F1" stopOpacity="0.32" />
+                  </linearGradient>
+                </defs>
+
+                {[0, minDd / 2, minDd].map((ddVal, i) => {
+                  const y = mapDdY(ddVal);
+                  return (
+                    <g key={i}>
+                      <line x1={padLeft} y1={y} x2={width - padRight} y2={y} stroke={ddVal === 0 ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.05)"} strokeDasharray={ddVal === 0 ? "" : "3 3"} />
+                      <text x={padLeft - 10} y={y + 4} textAnchor="end" fill="#64748B" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+                        {`${Math.round(ddVal)}%`}
+                      </text>
+                    </g>
+                  );
+                })}
+
+                <path d={botDdAreaPath} fill="url(#ddAreaGrad)" />
+                {compareBtc && (
+                  <path d={btcDdLinePath} fill="none" stroke="#EF4444" strokeWidth="1.6" strokeDasharray="4 4" opacity="0.85" />
+                )}
+                <path d={botDdLinePath} fill="none" stroke="#818CF8" strokeWidth="2" />
+
+                {activePt && (
+                  <g>
+                    <line x1={mapX(activeIdx)} y1={14} x2={mapX(activeIdx)} y2={14 + ddPlotH} stroke="rgba(255,255,255,0.3)" strokeDasharray="3 3" />
+                    <circle cx={mapX(activeIdx)} cy={mapDdY(activePt.botDrawdownPct)} r="4.5" fill="#6366F1" stroke="#FFFFFF" strokeWidth="2" />
+                    {compareBtc && (
+                      <circle cx={mapX(activeIdx)} cy={mapDdY(activePt.btcDrawdownPct)} r="4" fill="#060913" stroke="#EF4444" strokeWidth="2" />
+                    )}
+                  </g>
+                )}
+              </svg>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // MAIN PUBLIC PLATFORM COMPONENT
+    // =========================================================================
+    function App() {
+      const [statsData, setStatsData] = useState(FALLBACK_PUBLIC_STATS);
+      const [isLiveSynced, setIsLiveSynced] = useState(false);
+
+      // Welcome Gate & Profile State ('SIMPLE' | 'PRO' | 'BOTH')
+      const [showGate, setShowGate] = useState(() => {
+        try {
+          return !localStorage.getItem("aura_view_profile");
+        } catch (e) {
+          return true;
+        }
+      });
+      const [viewMode, setViewMode] = useState(() => {
+        try {
+          return localStorage.getItem("aura_view_profile") || "BOTH";
+        } catch (e) {
+          return "BOTH";
+        }
+      });
+
+      const handleSelectProfile = (mode) => {
+        setViewMode(mode);
+        setShowGate(false);
+        try {
+          localStorage.setItem("aura_view_profile", mode);
+        } catch (e) {}
+      };
+
+      const showSimple = viewMode === "BOTH" || viewMode === "SIMPLE";
+      const showPro = viewMode === "BOTH" || viewMode === "PRO";
+
+      // Fetch live public-stats.json on load (with cache-bust)
+      useEffect(() => {
+        fetch("./public-stats.json?t=" + Date.now())
+          .then((res) => (res.ok ? res.json() : null))
+          .then((json) => {
+            if (json && Array.isArray(json.months) && json.months.length > 0) {
+              setStatsData(json);
+              setIsLiveSynced(true);
+            }
+          })
+          .catch(() => {});
+      }, []);
+
+      const allMonths = statsData.months || [];
+      const latestYm = allMonths.length > 0 ? allMonths[allMonths.length - 1].ym : "2026-12";
+      const currentYearStr = latestYm.slice(0, 4);
+
+      // Simulator State (Default: 2020-01 -> latestYm, 1.000 €, Log Scale ON)
+      const [startYm, setStartYm] = useState("2020-01");
+      const [endYm, setEndYm] = useState(latestYm);
+      const [activePreset, setActivePreset] = useState("2020-latest");
+      const [initialCapital, setInitialCapital] = useState(1000);
+      const [compareBtc, setCompareBtc] = useState(true);
+      const [feePct, setFeePct] = useState(0);
+      const [chartUnit, setChartUnit] = useState("EUR");
+      const [useLogScale, setUseLogScale] = useState(true);
+
+      // Sync endYm when live stats load newer month
+      useEffect(() => {
+        if (activePreset !== "2022-bear") {
+          setEndYm(latestYm);
+        }
+      }, [latestYm]);
+
+      // Sticky Active Simulation Pill
+      const [showStickyPill, setShowStickyPill] = useState(false);
+      useEffect(() => {
+        const onScroll = () => setShowStickyPill(window.scrollY > 960);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+      }, []);
+
+      // Barbell Calculator State
+      const [barbellCapital, setBarbellCapital] = useState(1000);
+      const [barbellTickets, setBarbellTickets] = useState(1);
+      const [barbellMode, setBarbellMode] = useState("SPLIT");
+
+      // FAQ State
+      const [openFaq, setOpenFaq] = useState(0);
+
+      // Reference Benchmarks
+      const benchmarks = useMemo(() => {
+        const fullCycle = runMonthlyNavSimulation(statsData, {
+          startYm: "2020-01",
+          endYm: latestYm,
+          initialCapitalEur: 1000,
+          performanceFeePct: 0
+        });
+        const ytdCurrent = runMonthlyNavSimulation(statsData, {
+          startYm: `${currentYearStr}-01`,
+          endYm: latestYm,
+          initialCapitalEur: 1000,
+          performanceFeePct: 0
+        });
+        const bear2022 = runMonthlyNavSimulation(statsData, {
+          startYm: "2022-01",
+          endYm: "2022-12",
+          initialCapitalEur: 1000,
+          performanceFeePct: 0
+        });
+        return { fullCycle, ytdCurrent, bear2022 };
+      }, [statsData, latestYm, currentYearStr]);
+
+      const datePresets = useMemo(
+        () => [
+          { id: "2020-latest", label: `2020–${currentYearStr} (Ciclo Completo)`, badge: "Storico Completo", startYm: "2020-01", endYm: latestYm },
+          { id: "2021-latest", label: `2021–${currentYearStr}`, startYm: "2021-01", endYm: latestYm },
+          { id: "2022-bear", label: "2022 Bear Market", badge: `BTC ${formatPct(benchmarks.bear2022.kpis.btcTotalReturnPct, 0)}`, startYm: "2022-01", endYm: "2022-12" },
+          { id: "2023-latest", label: `2023–${currentYearStr}`, startYm: "2023-01", endYm: latestYm },
+          { id: "2024-latest", label: `2024–${currentYearStr}`, startYm: "2024-01", endYm: latestYm },
+          { id: "ytd-current", label: `Solo ${currentYearStr} YTD`, badge: `${formatPct(benchmarks.ytdCurrent.kpis.totalReturnPct, 0)} YTD`, startYm: `${currentYearStr}-01`, endYm: latestYm }
+        ],
+        [benchmarks, currentYearStr, latestYm]
+      );
+
+      const applySmartLogScale = (sYm, eYm) => {
+        const count = allMonths.filter((m) => m.ym >= sYm && m.ym <= eYm).length;
+        setUseLogScale(count > 24);
+      };
+
+      const simResult = useMemo(
+        () =>
+          runMonthlyNavSimulation(statsData, {
+            startYm,
+            endYm,
+            initialCapitalEur: initialCapital,
+            performanceFeePct: feePct
+          }),
+        [statsData, startYm, endYm, initialCapital, feePct]
+      );
+
+      const { curve, kpis } = simResult;
+      const heatmapRows = useMemo(() => buildMonthlyHeatmap(allMonths), [allMonths]);
+
+      const handleSelectPreset = (p) => {
+        setActivePreset(p.id);
+        setStartYm(p.startYm);
+        setEndYm(p.endYm);
+        applySmartLogScale(p.startYm, p.endYm);
+      };
+
+      const handleFilterYearFromHeatmap = (year) => {
+        const s = `${year}-01`;
+        const e = String(year) === currentYearStr ? latestYm : `${year}-12`;
+        setActivePreset(`year-${year}`);
+        setStartYm(s);
+        setEndYm(e);
+        applySmartLogScale(s, e);
+        const el = document.getElementById("simulatore");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      };
+
+      // Barbell calculations
+      const flipAllocationEur = barbellTickets * 50;
+      const coreAllocationEur = barbellMode === "SPLIT" ? Math.max(0, barbellCapital - flipAllocationEur) : barbellCapital;
+      const totalCommittedEur = coreAllocationEur + flipAllocationEur;
+      const maxAggressiveRiskPct = totalCommittedEur > 0 ? (flipAllocationEur / totalCommittedEur) * 100 : 0;
+      const currentFlipBand = FLIP_50_SUMMARY.find((b) => b.isCurrentBand) || FLIP_50_SUMMARY[1];
+      const expectedFlipValueCurrentBand = barbellTickets * currentFlipBand.avgPer50Eur;
+
+      const fullKpis = benchmarks.fullCycle.kpis;
+      const ytdKpis = benchmarks.ytdCurrent.kpis;
+      const aggStats = (statsData.meta && statsData.meta.aggregateStats) || { winRatePct: 30.2, winLossRatio: 8.6, profitFactor: 3.7 };
+      const updatedDateIt = (statsData.meta && statsData.meta.updatedDateIt) || "12 Dic 2026";
+      const systemVsBtcMultiplier = kpis.btcFinalCapitalEur > 0 ? kpis.finalCapitalEur / kpis.btcFinalCapitalEur : 1;
+
+      return (
+        <div className="min-h-screen flex flex-col text-slate-100">
+          {showGate && <WelcomeGateModal onSelectProfile={handleSelectProfile} />}
+
+          {/* =============================================================== */}
+          {/* STICKY GLASS HEADER                                             */}
+          {/* =============================================================== */}
+          <header className="sticky top-0 z-50 bg-[#060913]/92 backdrop-blur-xl border-b border-white/[0.08]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+              <a href="#panoramica" className="flex items-center gap-3 group shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/25 to-indigo-500/25 border border-emerald-500/45 flex items-center justify-center shadow-[0_0_22px_rgba(16,185,129,0.22)]">
+                  <span className="font-mono font-extrabold text-xs tracking-tighter text-emerald-400">AQ</span>
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-extrabold tracking-tight text-white text-sm sm:text-base">
+                      BTC <span className="text-emerald-400">AURA QUANT</span>
+                    </span>
+                    <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                      Aggiornato al {updatedDateIt}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-400 hidden xl:block">
+                    Gestione Sistematica Automatizzata su Bitcoin · Dati Mensili Certificati
+                  </p>
+                </div>
+              </a>
+
+              <nav className="hidden xl:flex items-center gap-1 text-xs font-medium text-slate-300">
+                <a href="#panoramica" className="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition">Panoramica</a>
+                <a href="#simulatore" className="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-emerald-400 transition">Simulatore</a>
+                <a href="#heatmap" className="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition">Heatmap Mensile</a>
+                <a href="#come-funziona" className="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition">Come Funziona</a>
+                <a href="#core-vs-flip" className="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition">Core vs Flip 50€</a>
+                <a href="#rischio-hwm" className="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition">Sicurezza &amp; HWM</a>
+                <a href="#faq" className="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition">FAQ</a>
+              </nav>
+
+              <div className="flex items-center gap-2">
+                <div className="inline-flex rounded-xl bg-[#0B1120] p-1 border border-white/10 text-[11px] font-medium">
+                  {[
+                    { id: "SIMPLE", label: "🎯 Semplice" },
+                    { id: "PRO", label: "📊 Pro" },
+                    { id: "BOTH", label: "✨ Completa" }
+                  ].map((m) => (
+                    <button
+                      key={m.id}
+                      onClick={() => handleSelectProfile(m.id)}
+                      className={`px-2.5 py-1 rounded-lg transition whitespace-nowrap ${
+                        viewMode === m.id
+                          ? "bg-emerald-500 text-slate-950 font-bold shadow-[0_0_12px_rgba(16,185,129,0.35)]"
+                          : "text-slate-400 hover:text-white"
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+
+                <a
+                  href="#simulatore"
+                  className="hidden sm:inline-flex px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-[0_0_20px_rgba(16,185,129,0.35)]"
+                >
+                  Simula
+                </a>
+              </div>
+            </div>
+
+            {showStickyPill && (
+              <div className="bg-[#081022]/95 border-t border-emerald-500/20 py-1.5 px-4">
+                <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-2 font-mono">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span className="text-slate-400 font-sans">Simulazione attiva:</span>
+                    <span className="text-white font-bold">{formatEur(initialCapital, 0)}</span>
+                    <span className="text-slate-500">→</span>
+                    <span className="text-emerald-400 font-extrabold">{formatEur(kpis.finalCapitalEur, 0)}</span>
+                    <span className="text-emerald-300">({formatPct(kpis.totalReturnPct, 1)})</span>
+                    <span className="text-slate-500 hidden sm:inline">
+                      · {formatYmLabel(startYm)} – {formatYmLabel(endYm)}
+                    </span>
+                  </div>
+                  <a href="#simulatore" className="text-emerald-400 hover:text-emerald-300 font-semibold">
+                    Modifica Simulazione ↑
+                  </a>
+                </div>
+              </div>
+            )}
+          </header>
+
+          <main className="flex-1">
+            {/* =============================================================== */}
+            {/* 1. HERO SECTION (EMOTIONAL + QUANT CONTRAST HOOK)               */}
+            {/* =============================================================== */}
+            <section id="panoramica" className="relative pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-white/[0.06]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                {/* Live Dynamic Contrast Strip */}
+                <div className="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-2xl bg-gradient-to-r from-rose-500/10 via-[#0B1120] to-emerald-500/15 border border-white/10 text-xs sm:text-sm mb-6">
+                  <span className="text-slate-300">Nel {currentYearStr} Bitcoin segna</span>
+                  <strong className="font-mono text-rose-400 font-extrabold">{formatPct(ytdKpis.btcTotalReturnPct, 1)}</strong>
+                  <span className="text-slate-500">·</span>
+                  <span className="text-slate-200 font-medium">BTC AURA QUANT segna</span>
+                  <strong className="font-mono text-emerald-400 font-extrabold">{formatPct(ytdKpis.totalReturnPct, 1)}</strong>
+                  <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
+                    (Aggiornamento settimanale al {updatedDateIt})
+                  </span>
+                </div>
+
+                <div className="max-w-4xl">
+                  <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+                    Gestione Sistematica su Bitcoin.{" "}
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400">
+                      Disciplina Matematica, Zero Emozioni.
+                    </span>
+                  </h1>
+
+                  <p className="mt-5 text-base sm:text-xl text-slate-300 leading-relaxed max-w-3xl font-normal">
+                    {viewMode === "SIMPLE"
+                      ? "Un algoritmo automatico che controlla Bitcoin una sola volta al giorno: ti fa partecipare alle grandi salite e ti protegge guadagnando anche durante i grandi crolli, lasciando il capitale sempre sul tuo conto personale."
+                      : "Motore Quantitativo Sistematico su chiusura giornaliera con Filtro Macro-Ciclico Proprietario e Gestione Dinamica dell'Esposizione Long & Short 24/7. Operatività completamente automatizzata sul Conto Personale del Cliente."}
+                  </p>
+
+                  {showSimple && (
+                    <div className="mt-5 max-w-3xl">
+                      <SimpleGuideBox title="In parole semplici">
+                        Chi compra Bitcoin e lo tiene fermo subisce ogni crollo del -50% o -70%. <strong>BTC AURA QUANT</strong> invece segue una disciplina matematica automatica che punta a cogliere i grandi rialzi e a trasformare i grandi ribassi di mercato in opportunità di profitto, senza farti mai passare notti insonni davanti ai grafici.
+                      </SimpleGuideBox>
+                    </div>
+                  )}
+
+                  <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                    <a
+                      href="#simulatore"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base transition shadow-[0_0_30px_rgba(16,185,129,0.4)]"
+                    >
+                      <span>Simula il tuo Capitale</span>
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                      </svg>
+                    </a>
+                    <a
+                      href="#come-funziona"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/10 font-semibold text-sm sm:text-base transition"
+                    >
+                      <span>Scopri come funziona in 2 minuti</span>
+                    </a>
+                    <button
+                      onClick={() => setShowGate(true)}
+                      className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl bg-transparent hover:bg-white/[0.04] text-slate-400 hover:text-white text-xs sm:text-sm transition"
+                    >
+                      <span>Cambia profilo esperienza</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* 4 HERO KPI CARDS */}
+                <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="glass-card glass-card-hover rounded-2xl p-5 border-t-2 border-t-emerald-500/60">
+                    <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
+                      <span>Rendimento Storico (2020–{currentYearStr})</span>
+                      <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[11px]">Composto</span>
+                    </div>
+                    <div className="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400 tabular-nums">
+                      {formatPct(fullKpis.totalReturnPct, 0)}
+                    </div>
+                    <p className="mt-1.5 text-xs text-slate-400">
+                      1.000 € → <strong className="text-slate-200 font-mono">{formatEur(fullKpis.finalCapitalEur, 0)}</strong> su {fullKpis.totalMonths} mesi
+                    </p>
+                  </div>
+
+                  <div className="glass-card glass-card-hover rounded-2xl p-5 border-t-2 border-t-indigo-500/60">
+                    <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
+                      <span>Performance YTD {currentYearStr}</span>
+                      <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 font-mono text-[11px]">Live NAV</span>
+                    </div>
+                    <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white tabular-nums">
+                      {formatPct(ytdKpis.totalReturnPct, 2)}
+                    </div>
+                    <p className="mt-1.5 text-xs text-slate-400">
+                      1.000 € → <strong className="text-emerald-300 font-mono">{formatEur(ytdKpis.finalCapitalEur, 0)}</strong> (BTC: <strong className="text-rose-400 font-mono">{formatPct(ytdKpis.btcTotalReturnPct, 1)}</strong>)
+                    </p>
+                  </div>
+
+                  <div className="glass-card glass-card-hover rounded-2xl p-5 border-t-2 border-t-teal-500/60">
+                    <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
+                      <span>Operatività Bidirezionale</span>
+                      <span className="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 font-mono text-[11px]">24/7 Auto</span>
+                    </div>
+                    <div className="text-xl sm:text-2xl font-extrabold text-white">Long &amp; Short 24/7</div>
+                    <p className="mt-1.5 text-xs text-slate-400">
+                      1 verifica al giorno · Partecipa ai rialzi e monetizza i grandi ribassi
+                    </p>
+                  </div>
+
+                  <div className="glass-card glass-card-hover rounded-2xl p-5 border-t-2 border-t-amber-500/60">
+                    <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
+                      <span>Allineamento Totale</span>
+                      <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-[11px]">High-Water Mark</span>
+                    </div>
+                    <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white">Costi Fissi: 0 €</div>
+                    <p className="mt-1.5 text-xs text-slate-400">
+                      Zero abbonamenti fissi · Commissione solo sui nuovi massimi di profitto
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* =============================================================== */}
+            {/* 2. SIMULATORE INTERATTIVO MENSILE (ZERO TRADE LOG)              */}
+            {/* =============================================================== */}
+            <section id="simulatore" className="py-14 sm:py-20 border-b border-white/[0.06]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+                  <div>
+                    <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">
+                      <span>02 · SIMULATORE STORICO SU NAV MENSILI CERTIFICATI</span>
+                    </div>
+                    <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                      Simula il tuo Capitale Mese per Mese
+                    </h2>
+                    <p className="mt-2 text-sm sm:text-base text-slate-400 max-w-2xl">
+                      Seleziona il periodo, il capitale di partenza e l'eventuale Performance Fee HWM: il simulatore ricalcola l'interesse composto mensile confrontandolo in tempo reale con Bitcoin Buy &amp; Hold.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="inline-flex rounded-xl bg-[#0B1120] p-1 border border-white/10 text-xs font-medium">
+                      <button
+                        onClick={() => setChartUnit("EUR")}
+                        className={`px-3 py-1.5 rounded-lg transition ${chartUnit === "EUR" ? "bg-emerald-500 text-slate-950 font-semibold" : "text-slate-400 hover:text-white"}`}
+                      >
+                        Valore (€)
+                      </button>
+                      <button
+                        onClick={() => setChartUnit("PCT")}
+                        className={`px-3 py-1.5 rounded-lg transition ${chartUnit === "PCT" ? "bg-emerald-500 text-slate-950 font-semibold" : "text-slate-400 hover:text-white"}`}
+                      >
+                        Rendimento (%)
+                      </button>
+                    </div>
+
+                    <button
+                      onClick={() => setUseLogScale(!useLogScale)}
+                      className={`px-3 py-2 rounded-xl border text-xs font-medium transition ${
+                        useLogScale ? "bg-indigo-500/20 border-indigo-500/50 text-indigo-300" : "bg-[#0B1120] border-white/10 text-slate-400 hover:text-white"
+                      }`}
+                    >
+                      Scala {useLogScale ? "Logaritmica" : "Lineare"}
+                    </button>
+                  </div>
+                </div>
+
+                {/* CONTROL PANEL */}
+                <div className="glass-card rounded-2xl p-5 sm:p-6 mb-6 space-y-6">
+                  <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-5 border-b border-white/[0.07]">
+                    <div>
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
+                        1. Orizzonte Temporale di Simulazione
+                      </label>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {datePresets.map((p) => {
+                          const isActive = activePreset === p.id;
+                          return (
+                            <button
+                              key={p.id}
+                              onClick={() => handleSelectPreset(p)}
+                              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition flex items-center gap-2 ${
+                                isActive
+                                  ? "bg-emerald-500 text-slate-950 font-bold shadow-[0_0_20px_rgba(16,185,129,0.35)]"
+                                  : "bg-[#070C18] hover:bg-white/[0.07] text-slate-300 border border-white/10"
+                              }`}
+                            >
+                              <span>{p.label}</span>
+                              {p.badge && (
+                                <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${isActive ? "bg-slate-950/25 text-slate-950 font-bold" : "bg-indigo-500/20 text-indigo-300"}`}>
+                                  {p.badge}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <div>
+                        <label className="block text-[11px] text-slate-400 mb-1">Da Mese</label>
+                        <select
+                          value={startYm}
+                          onChange={(e) => {
+                            const s = e.target.value;
+                            setStartYm(s);
+                            setActivePreset("custom");
+                            applySmartLogScale(s, endYm);
+                          }}
+                          className="bg-[#070C18] border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white"
+                        >
+                          {allMonths.map((m) => (
+                            <option key={m.ym} value={m.ym} disabled={m.ym > endYm}>
+                              {formatYmLabel(m.ym)}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <span className="text-slate-500 mt-5">→</span>
+                      <div>
+                        <label className="block text-[11px] text-slate-400 mb-1">A Mese</label>
+                        <select
+                          value={endYm}
+                          onChange={(e) => {
+                            const ed = e.target.value;
+                            setEndYm(ed);
+                            setActivePreset("custom");
+                            applySmartLogScale(startYm, ed);
+                          }}
+                          className="bg-[#070C18] border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white"
+                        >
+                          {allMonths.map((m) => (
+                            <option key={m.ym} value={m.ym} disabled={m.ym < startYm}>
+                              {formatYmLabel(m.ym)}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div className="lg:col-span-7 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                          2. Capitale Iniziale Allocato (€)
+                        </label>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="number"
+                            min="500"
+                            max="50000"
+                            step="100"
+                            value={initialCapital}
+                            onChange={(e) => setInitialCapital(Math.max(100, Math.min(250000, Number(e.target.value) || 1000)))}
+                            className="w-28 bg-[#070C18] border border-emerald-500/40 rounded-xl px-3 py-1.5 text-right font-mono font-bold text-emerald-400 text-base focus:outline-none"
+                          />
+                          <span className="text-xs text-slate-400 font-mono">EUR</span>
+                        </div>
+                      </div>
+
+                      <input
+                        type="range"
+                        min="500"
+                        max="50000"
+                        step="500"
+                        value={Math.min(50000, Math.max(500, initialCapital))}
+                        onChange={(e) => setInitialCapital(Number(e.target.value))}
+                        className="w-full aura-slider"
+                      />
+
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                        <span className="text-[11px] text-slate-400 mr-1">Tagli rapidi:</span>
+                        {CAPITAL_CHIPS.map((c) => (
+                          <button
+                            key={c}
+                            onClick={() => setInitialCapital(c)}
+                            className={`px-2.5 py-1 rounded-lg font-mono text-xs transition ${
+                              initialCapital === c ? "bg-emerald-500/25 border border-emerald-400 text-emerald-300 font-bold" : "bg-[#070C18] hover:bg-white/10 text-slate-400 border border-white/10"
+                            }`}
+                          >
+                            {formatEur(c, 0)}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-5 flex flex-col gap-4 lg:pl-6 lg:border-l border-white/[0.07]">
+                      <div>
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                          3. Simulazione Performance Fee (HWM Mensile)
+                        </label>
+                        <div className="grid grid-cols-3 gap-2 bg-[#070C18] p-1 rounded-xl border border-white/10">
+                          {[
+                            { val: 0, label: "0% · Lordo" },
+                            { val: 30, label: "30% · Netto HWM" },
+                            { val: 40, label: "40% · Netto HWM" }
+                          ].map((opt) => (
+                            <button
+                              key={opt.val}
+                              onClick={() => setFeePct(opt.val)}
+                              className={`py-2 px-2 rounded-lg text-xs font-mono font-semibold transition ${
+                                feePct === opt.val ? "bg-indigo-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.4)]" : "text-slate-400 hover:text-white"
+                              }`}
+                            >
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between bg-[#070C18] px-4 py-2.5 rounded-xl border border-white/10">
+                        <div>
+                          <span className="text-xs font-semibold text-slate-200 block">Confronta con Bitcoin (Buy &amp; Hold)</span>
+                          <span className="text-[11px] text-slate-400">Mostra quanto avrebbe reso tenere BTC fermo nello stesso periodo</span>
+                        </div>
+                        <button
+                          onClick={() => setCompareBtc(!compareBtc)}
+                          className={`w-12 h-6 rounded-full transition-colors p-0.5 flex items-center ${compareBtc ? "bg-emerald-500 justify-end" : "bg-slate-700 justify-start"}`}
+                          aria-label="Confronta con Bitcoin"
+                        >
+                          <span className="w-5 h-5 rounded-full bg-white shadow-md inline-block" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <InteractiveMonthlyCharts
+                  curve={curve}
+                  compareBtc={compareBtc}
+                  chartUnit={chartUnit}
+                  useLogScale={useLogScale}
+                  feePct={feePct}
+                  showProDetails={showPro}
+                />
+
+                {compareBtc && kpis.totalMonths > 0 && (
+                  <div className="mt-5 glass-card rounded-2xl p-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-emerald-500/20">
+                    <div className="space-y-1">
+                      <div className="text-xs font-mono uppercase tracking-wider text-emerald-400">
+                        Sintesi Comparativa ({formatYmLabel(startYm)} → {formatYmLabel(endYm)})
+                      </div>
+                      <div className="text-sm sm:text-base text-slate-200">
+                        Partendo da <strong className="font-mono text-white">{formatEur(initialCapital, 0)}</strong>,{" "}
+                        <strong className="text-emerald-400">BTC AURA QUANT</strong> ha raggiunto{" "}
+                        <strong className="font-mono text-emerald-300">{formatEur(kpis.finalCapitalEur, 0)}</strong> contro{" "}
+                        <strong className="font-mono text-amber-400">{formatEur(kpis.btcFinalCapitalEur, 0)}</strong> di Bitcoin Buy &amp; Hold.
+                      </div>
+                    </div>
+                    <div className="px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-right font-mono shrink-0">
+                      <span className="text-[10px] text-slate-400 block font-sans">Moltiplicatore vs BTC Fermo</span>
+                      <span className="text-lg font-extrabold text-emerald-400">
+                        {systemVsBtcMultiplier >= 1 ? `${systemVsBtcMultiplier.toFixed(1)}x superiore a BTC` : formatPct(kpis.outperformancePct, 1)}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* 6 DYNAMIC KPI CARDS */}
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div className="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span>1. Capitale Finale Simulato</span>
+                        <span className="font-mono text-[11px] text-emerald-400">{feePct > 0 ? `Netto ${feePct}% HWM` : "Lordo"}</span>
+                      </div>
+                      <div className="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400 tabular-nums">
+                        {formatEur(kpis.finalCapitalEur, 0)}
+                      </div>
+                      <div className="mt-2 flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-white/[0.06]">
+                        <span>Da {formatEur(kpis.initialCapitalEur, 0)}</span>
+                        <span className="font-mono">BTC Fermo: <strong className="text-amber-400">{formatEur(kpis.btcFinalCapitalEur, 0)}</strong></span>
+                      </div>
+                    </div>
+                    {showSimple && (
+                      <div className="mt-3 pt-2.5 border-t border-emerald-500/15 text-[11px] text-emerald-200/90 flex items-start gap-1.5">
+                        <span>💡</span>
+                        <span><strong>In pratica:</strong> quanti euro avresti sul conto al termine del periodo partendo da {formatEur(kpis.initialCapitalEur, 0)}.</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span>2. Rendimento Totale Periodo</span>
+                        <span className="font-mono text-[11px] text-indigo-300">Alpha: {formatPct(kpis.outperformancePct, 1)}</span>
+                      </div>
+                      <div className={`text-2xl sm:text-3xl font-extrabold font-mono tabular-nums ${kpis.totalReturnPct >= 0 ? "text-white" : "text-rose-400"}`}>
+                        {formatPct(kpis.totalReturnPct, 2)}
+                      </div>
+                      <div className="mt-2 flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-white/[0.06]">
+                        <span>Utile: {formatEur(kpis.totalNetProfitEur, 0)}</span>
+                        <span className="font-mono">BTC: <strong className="text-amber-400">{formatPct(kpis.btcTotalReturnPct, 1)}</strong></span>
+                      </div>
+                    </div>
+                    {showSimple && (
+                      <div className="mt-3 pt-2.5 border-t border-emerald-500/15 text-[11px] text-emerald-200/90 flex items-start gap-1.5">
+                        <span>💡</span>
+                        <span><strong>In pratica:</strong> la crescita totale ottenuta reinvestendo mese dopo mese i profitti consolidati.</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span>3. CAGR / Media Annua Composta</span>
+                        <span className="font-mono text-[11px] text-slate-400">{kpis.totalMonths} mesi</span>
+                      </div>
+                      <div className="text-2xl sm:text-3xl font-extrabold font-mono text-indigo-400 tabular-nums">
+                        {formatPct(kpis.cagrPct, 1)}<span className="text-sm font-normal text-slate-400">/anno</span>
+                      </div>
+                      <div className="mt-2 flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-white/[0.06]">
+                        <span>Tasso composto annualizzato</span>
+                        <span className="font-mono">CAGR BTC: <strong className="text-slate-300">{formatPct(kpis.btcCagrPct, 1)}</strong></span>
+                      </div>
+                    </div>
+                    {showSimple && (
+                      <div className="mt-3 pt-2.5 border-t border-emerald-500/15 text-[11px] text-emerald-200/90 flex items-start gap-1.5">
+                        <span>💡</span>
+                        <span><strong>In pratica:</strong> il ritmo medio annuo di crescita del capitale nel periodo selezionato.</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span>4. Max Drawdown (Oscillazione Max)</span>
+                        <span className="font-mono text-[11px] text-emerald-400">Controllo Rischio</span>
+                      </div>
+                      <div className="text-2xl sm:text-3xl font-extrabold font-mono text-amber-400 tabular-nums">
+                        {formatPct(kpis.maxDrawdownPct, 2, false)}
+                      </div>
+                      <div className="mt-2 flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-white/[0.06]">
+                        <span>Calo max da picco mensile</span>
+                        <span className="font-mono">Max DD BTC: <strong className="text-rose-400">{formatPct(kpis.btcMaxDrawdownPct, 1, false)}</strong></span>
+                      </div>
+                    </div>
+                    {showSimple && (
+                      <div className="mt-3 pt-2.5 border-t border-emerald-500/15 text-[11px] text-emerald-200/90 flex items-start gap-1.5">
+                        <span>💡</span>
+                        <span><strong>In pratica:</strong> il momento di discesa più profonda dai massimi prima della ripartenza.</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span>5. Profit Factor &amp; Asimmetria</span>
+                        <span className="font-mono text-[11px] text-indigo-300">Win/Loss: {aggStats.winLossRatio}x</span>
+                      </div>
+                      <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white tabular-nums">
+                        {aggStats.profitFactor} <span className="text-sm font-normal text-slate-400">Profit Factor</span>
+                      </div>
+                      <div className="mt-2 flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-white/[0.06]">
+                        <span>Calmar Ratio: <strong className="text-indigo-300 font-mono">{kpis.calmarRatio.toFixed(2)}</strong></span>
+                        <span>Mesi Positivi: <strong className="text-emerald-400 font-mono">{kpis.positiveMonths}/{kpis.totalMonths}</strong></span>
+                      </div>
+                    </div>
+                    {showSimple && (
+                      <div className="mt-3 pt-2.5 border-t border-emerald-500/15 text-[11px] text-emerald-200/90 flex items-start gap-1.5">
+                        <span>💡</span>
+                        <span><strong>In pratica:</strong> per ogni 1 € perso negli stop, la statistica storica del modello ha generato {aggStats.profitFactor} € di profitti lordi.</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span>6. Miglior &amp; Peggior Mese</span>
+                        <span className="font-mono text-[11px] text-emerald-400">{kpis.bestMonthLabel}</span>
+                      </div>
+                      <div className="flex items-baseline justify-between">
+                        <div className="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400 tabular-nums">
+                          {formatPct(kpis.bestMonthPct, 1)}
+                        </div>
+                        <div className="text-right font-mono">
+                          <span className="text-[11px] text-slate-400 block">Peggior Mese</span>
+                          <span className="text-base font-bold text-rose-400">{formatPct(kpis.worstMonthPct, 1)}</span>
+                        </div>
+                      </div>
+                      <div className="mt-2 flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-white/[0.06]">
+                        <span>Picco mensile nel periodo</span>
+                        <span className="font-mono text-slate-300">{kpis.worstMonthLabel}</span>
+                      </div>
+                    </div>
+                    {showSimple && (
+                      <div className="mt-3 pt-2.5 border-t border-emerald-500/15 text-[11px] text-emerald-200/90 flex items-start gap-1.5">
+                        <span>💡</span>
+                        <span><strong>In pratica:</strong> i grandi guadagni arrivano a ondate nei mesi di forte movimento direzionale.</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* =============================================================== */}
+            {/* 3. HEATMAP RENDIMENTI MENSILI & ANNUALI                         */}
+            {/* =============================================================== */}
+            <section id="heatmap" className="py-14 sm:py-20 border-b border-white/[0.06]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                  <div>
+                    <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-400 mb-2">
+                      <span>03 · TRACK RECORD MENSILE AGGREGATO (2020–{currentYearStr})</span>
+                    </div>
+                    <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                      Heatmap Rendimenti Mensili &amp; Annuali
+                    </h2>
+                    <p className="mt-2 text-sm sm:text-base text-slate-400 max-w-2xl">
+                      Variazioni mensili di NAV dal 2020 fino al mese in corso. Clicca su «Simula» accanto a qualsiasi anno per visualizzarlo nel grafico sopra.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="glass-card rounded-2xl overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse min-w-[920px]">
+                      <thead>
+                        <tr className="border-b border-white/10 bg-[#070C18] text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                          <th className="py-3.5 px-4 font-semibold">Anno</th>
+                          {MONTH_NAMES.map((m) => (
+                            <th key={m} className="py-3.5 px-2 text-center font-semibold">{m}</th>
+                          ))}
+                          <th className="py-3.5 px-4 text-right font-bold text-emerald-400 bg-white/[0.02]">Totale Anno</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/[0.06] font-mono text-xs tabular-nums">
+                        {heatmapRows.map((row) => {
+                          const isPosYear = row.yearTotalPct >= 0;
+                          return (
+                            <tr key={row.year} className="hover:bg-white/[0.02] transition group">
+                              <td className="py-3 px-4 font-bold text-white whitespace-nowrap">
+                                <div className="flex items-center gap-2">
+                                  <span>{row.year}</span>
+                                  <button
+                                    onClick={() => handleFilterYearFromHeatmap(row.year)}
+                                    className="opacity-75 group-hover:opacity-100 text-[10px] font-sans px-1.5 py-0.5 rounded bg-white/5 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300 border border-white/10 transition"
+                                  >
+                                    Simula
+                                  </button>
+                                </div>
+                              </td>
+                              {row.months.map((val, mIdx) => {
+                                if (val === null) {
+                                  return (
+                                    <td key={mIdx} className="p-1.5 text-center">
+                                      <div className="py-2 rounded-lg bg-white/[0.02] text-slate-600 text-[11px]">—</div>
+                                    </td>
+                                  );
+                                }
+                                const absV = Math.abs(val);
+                                const isCur = row.isCurrentFlags[mIdx];
+                                let cellClass = "";
+                                if (val > 0) {
+                                  cellClass = absV >= 40
+                                    ? "bg-emerald-500/40 text-emerald-200 border border-emerald-400/50 font-bold"
+                                    : absV >= 15
+                                    ? "bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-semibold"
+                                    : "bg-emerald-500/12 text-emerald-300/90 border border-emerald-500/20";
+                                } else if (val < 0) {
+                                  cellClass = absV >= 15
+                                    ? "bg-rose-500/30 text-rose-200 border border-rose-400/40 font-semibold"
+                                    : "bg-rose-500/15 text-rose-300/90 border border-rose-500/20";
+                                } else {
+                                  cellClass = "bg-white/5 text-slate-300";
+                                }
+                                return (
+                                  <td key={mIdx} className="p-1.5 text-center">
+                                    <div className={`py-2 px-1 rounded-lg text-[11px] ${cellClass} ${isCur ? "ring-1 ring-amber-400/70" : ""}`} title={isCur ? "Mese in corso (aggiornamento settimanale)" : ""}>
+                                      {formatPct(val, 1)}
+                                    </div>
+                                  </td>
+                                );
+                              })}
+                              <td className="py-3 px-4 text-right bg-white/[0.02] whitespace-nowrap">
+                                <span className={`inline-block px-2.5 py-1 rounded-lg font-bold text-xs ${isPosYear ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/35" : "bg-rose-500/15 text-rose-300 border border-rose-500/30"}`}>
+                                  {formatPct(row.yearTotalPct, 2)}
+                                </span>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="px-5 py-3 bg-[#070C18] border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                    <span>Cella bordata oro = mese in corso aggiornato settimanalmente al {updatedDateIt}.</span>
+                    <span className="font-mono text-slate-300">
+                      {currentYearStr} YTD: <strong className="text-emerald-400">{formatPct(ytdKpis.totalReturnPct, 2)}</strong> vs Bitcoin <strong className="text-rose-400">{formatPct(ytdKpis.btcTotalReturnPct, 2)}</strong>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* =============================================================== */}
+            {/* 4. COME FUNZIONA (SPIEGATO SEMPLICE + PRO, ZERO LEAK)           */}
+            {/* =============================================================== */}
+            <section id="come-funziona" className="py-14 sm:py-20 border-b border-white/[0.06]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-3xl mb-10">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">
+                    <span>04 · ARCHITETTURA CONCETTUALE DEL SISTEMA</span>
+                  </div>
+                  <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                    Come Funziona BTC AURA QUANT
+                  </h2>
+                  <p className="mt-2 text-sm sm:text-base text-slate-400">
+                    Quattro regole sistematiche progettate per sostituire l'emotività umana con la disciplina statistica.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                  <div className="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="text-xs font-mono uppercase text-emerald-400 mb-1">Pilastro 01 · Chiusura Giornaliera</div>
+                      <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Controllo 1 sola volta al giorno</h3>
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        Il <strong className="text-white">Motore Quantitativo Sistematico su chiusura giornaliera</strong> analizza la struttura del mercato una sola volta ogni 24 ore, filtrando il rumore intraday per catturare esclusivamente i movimenti strutturali.
+                      </p>
+                      {showSimple && (
+                        <SimpleGuideBox title="Esempio pratico" className="mt-4">
+                          Come guardare il meteo una sola volta la sera per decidere la rotta del giorno dopo, ignorando le raffiche di vento passeggere di 5 minuti.
+                        </SimpleGuideBox>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="text-xs font-mono uppercase text-indigo-400 mb-1">Pilastro 02 · Long &amp; Short 24/7</div>
+                      <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Guadagna nei rialzi e si difende nei crolli</h3>
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        Quando il mercato entra in fase ribassista strutturale, il sistema passa in <strong className="text-white">Regime Difensivo (Short)</strong>, proteggendo il capitale e monetizzando la discesa mentre chi tiene fermo Bitcoin subisce i crolli.
+                      </p>
+                      {showSimple && (
+                        <SimpleGuideBox title="Esempio pratico" className="mt-4">
+                          Immagina un surfista che sa prendere l'onda sia quando il mercato sale sia quando scende, invece di restare fermo a subire la tempesta.
+                        </SimpleGuideBox>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="text-xs font-mono uppercase text-amber-400 mb-1">Pilastro 03 · Filtro Macro-Ciclico Proprietario</div>
+                      <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Gestione Dinamica dell'Esposizione</h3>
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        Un <strong className="text-white">Filtro Macro-Ciclico Proprietario</strong> adatta automaticamente il livello di convinzione: riduce il rischio nelle fasi ribassiste mature e accelera nelle ripartenze da zone statistiche di sottovalutazione.
+                      </p>
+                      {showSimple && (
+                        <SimpleGuideBox title="Esempio pratico" className="mt-4">
+                          Come un'auto intelligente che spinge quando l'autostrada davanti è libera e inserisce la guida prudente quando trova ghiaccio.
+                        </SimpleGuideBox>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="text-xs font-mono uppercase text-teal-400 mb-1">Pilastro 04 · Esecuzione Automatizzata 24/7</div>
+                      <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Interesse Composto sul Conto Personale</h3>
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        L'<strong className="text-white">Infrastruttura di Esecuzione Automatizzata 24/7</strong> opera direttamente sul <strong className="text-white">Conto Personale del Cliente</strong>, reinvestendo automaticamente ogni profitto consolidato.
+                      </p>
+                      {showSimple && (
+                        <SimpleGuideBox title="Esempio pratico" className="mt-4">
+                          Come una palla di neve che rotola a valle: ogni guadagno consolidato aumenta la base per il movimento successivo.
+                        </SimpleGuideBox>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* AGGREGATE ASYMMETRY BOX (ZERO TRADE LOG) */}
+                <div className="glass-card rounded-2xl p-6 sm:p-8 border border-indigo-500/25 bg-gradient-to-br from-[#0B1120] via-[#0D1528] to-[#091220]">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div className="lg:col-span-6 space-y-4">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-mono">
+                        <span>LA MATEMATICA DEL TREND-FOLLOWING</span>
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+                        Perché basta il ~{Math.round(aggStats.winRatePct)}% di operazioni vincenti per ottenere questi risultati?
+                      </h3>
+                      <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        Nella finanza quantitativa non conta avere ragione spesso, ma <strong className="text-white">quanto guadagni quando hai ragione rispetto a quanto perdi quando hai torto</strong>. Il sistema chiude subito le operazioni quando il mercato è indeciso e lascia correre i grandi trend.
+                      </p>
+                      {showSimple && (
+                        <SimpleGuideBox title="In pratica">
+                          Perdi piccoli importi controllati quando Bitcoin si muove in laterale senza direzione, ma appena parte la grande onda incassi una vincita media oltre <strong className="text-emerald-300">{aggStats.winLossRatio} volte più grande</strong> di uno stop.
+                        </SimpleGuideBox>
+                      )}
+                    </div>
+
+                    <div className="lg:col-span-6 bg-[#070B15] rounded-2xl p-5 sm:p-6 border border-white/10 space-y-5">
+                      <div className="flex items-center justify-between text-xs text-slate-400 border-b border-white/10 pb-3">
+                        <span className="font-semibold text-slate-200">Asimmetria Statistica Storica</span>
+                        <span className="font-mono text-indigo-300">Rapporto Vincita / Perdita: {aggStats.winLossRatio}x</span>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-slate-300">Perdita Media (Stop Rapido Controllato)</span>
+                          <span className="font-mono font-bold text-rose-400">Unità Base (1x)</span>
+                        </div>
+                        <div className="w-full h-7 bg-white/5 rounded-xl overflow-hidden flex items-center p-1">
+                          <div className="h-full rounded-lg bg-gradient-to-r from-rose-500/70 to-rose-400 flex items-center justify-end pr-2 text-[10px] font-mono font-bold text-white" style={{ width: "14%" }}>1x</div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-slate-200 font-semibold">Vincita Media (Grande Onda Direzionale)</span>
+                          <span className="font-mono font-extrabold text-emerald-400 text-sm">{aggStats.winLossRatio}x la perdita media</span>
+                        </div>
+                        <div className="w-full h-8 bg-white/5 rounded-xl overflow-hidden flex items-center p-1">
+                          <div className="h-full rounded-lg bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400 flex items-center justify-end pr-3 text-xs font-mono font-bold text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.4)]" style={{ width: "92%" }}>
+                            {aggStats.winLossRatio}x più grande dello stop
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* =============================================================== */}
+            {/* 5. CORE vs FLIP 50€ + BARBELL                                   */}
+            {/* =============================================================== */}
+            <section id="core-vs-flip" className="py-14 sm:py-20 border-b border-white/[0.06]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-3xl mb-10">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">
+                    <span>05 · ALLOCAZIONE DEL CAPITALE</span>
+                  </div>
+                  <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                    Due Modi di Partecipare: Modello Core vs Laboratorio «Flip 50 €»
+                  </h2>
+                  <p className="mt-2 text-sm sm:text-base text-slate-400">
+                    Scegli la gestione patrimoniale bilanciata (Core), l'opzionalità asimmetrica su micro-capitale (Flip 50 €), oppure combinali con la Strategia Barbell.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+                  <div className="glass-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-emerald-500 flex flex-col justify-between">
+                    <div>
+                      <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-semibold inline-block mb-4">
+                        CONSIGLIATO · DA 1.000 € IN SU
+                      </span>
+                      <h3 className="text-2xl font-bold text-white mb-2">Modello Core (Patrimoniale Strutturato)</h3>
+                      <p className="text-sm text-slate-300 leading-relaxed mb-5">
+                        Progettato per la crescita composta di medio-lungo periodo, calibrato per assorbire le fasi laterali di mercato e cogliere i grandi cicli direzionali di Bitcoin.
+                      </p>
+                      <ul className="space-y-2.5 text-sm text-slate-300">
+                        <li className="flex items-start gap-2"><span className="text-emerald-400">✓</span><span><strong>Capitale Consigliato:</strong> da 1.000 € a 50.000 €+</span></li>
+                        <li className="flex items-start gap-2"><span className="text-emerald-400">✓</span><span><strong>Obiettivo:</strong> accumulo composto pluriennale controllato</span></li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="glass-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-amber-500 flex flex-col justify-between">
+                    <div>
+                      <span className="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-mono font-semibold inline-block mb-4">
+                        ALTO RISCHIO / ASIMMETRICO · MICRO-TICKET 50 €
+                      </span>
+                      <h3 className="text-2xl font-bold text-white mb-2">Modello «Flip 50 €» (Perdita Bloccata, Utile Asimmetrico)</h3>
+                      <p className="text-sm text-slate-300 leading-relaxed mb-4">
+                        Dedicato solo a micro-capitali sacrificabili da 50 €. Percorso in 3 fasi: <strong>1) Lancio 50 €</strong> → <strong>2) Regola «House Money»</strong> (prelevi subito i 50 € iniziali appena cresce) → <strong>3) «Laurea» a Conto Core</strong> sopra i 400–500 €.
+                      </p>
+                      {showSimple && (
+                        <SimpleGuideBox title="In parole semplici">
+                          Come mettere <strong>50 € in un cassetto separato</strong>: nel caso peggiore finiscono solo quei 50 €, nel caso migliore diventano un conto vero da 500 €+ senza mai toccare il tuo conto principale.
+                        </SimpleGuideBox>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Flip Summary Table */}
+                <div className="glass-card rounded-2xl overflow-hidden mb-10">
+                  <div className="p-5 sm:p-6 border-b border-white/10">
+                    <h3 className="text-lg sm:text-xl font-bold text-white">Statistiche Storiche Laboratorio «Flip 50 €» (Trasparenza 100%)</h3>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse min-w-[740px]">
+                      <thead>
+                        <tr className="bg-[#070C18] border-b border-white/10 text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                          <th className="py-3.5 px-5">Fascia</th>
+                          <th className="py-3.5 px-4 text-center">Micro-Conti</th>
+                          <th className="py-3.5 px-4 text-center">Bruciati (Onestà)</th>
+                          <th className="py-3.5 px-4 text-center">Conti Vivi</th>
+                          <th className="py-3.5 px-4 text-right">Investito</th>
+                          <th className="py-3.5 px-4 text-right">Valore Generato</th>
+                          <th className="py-3.5 px-5 text-right text-emerald-400">Media / 50 €</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/[0.06] text-xs sm:text-sm font-mono tabular-nums">
+                        {FLIP_50_SUMMARY.map((b) => (
+                          <tr key={b.id} className="hover:bg-white/[0.02]">
+                            <td className="py-3.5 px-5 font-sans font-bold text-white">{b.bandLabel}</td>
+                            <td className="py-3.5 px-4 text-center">{b.totalAccounts}</td>
+                            <td className="py-3.5 px-4 text-center text-rose-300">{b.burnedPct.toFixed(1)}%</td>
+                            <td className="py-3.5 px-4 text-center text-emerald-300">{b.aliveAccounts} ({b.alivePct.toFixed(1)}%)</td>
+                            <td className="py-3.5 px-4 text-right">{formatEur(b.totalInvestedEur, 0)}</td>
+                            <td className="py-3.5 px-4 text-right font-bold text-white">{formatEur(b.totalValueTodayEur, 0)}</td>
+                            <td className="py-3.5 px-5 text-right font-extrabold text-emerald-400">{formatEur(b.avgPer50Eur, 0)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Barbell Calculator */}
+                <div className="glass-card rounded-2xl p-6 sm:p-8 border border-amber-500/25">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div className="lg:col-span-6 space-y-4">
+                      <span className="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-mono inline-block">
+                        CALCOLATORE STRATEGIA BARBELL
+                      </span>
+                      <h3 className="text-xl sm:text-2xl font-bold text-white">Combina Core + Flip 50 €</h3>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          onClick={() => setBarbellMode("SPLIT")}
+                          className={`p-3 rounded-xl border text-left text-xs ${barbellMode === "SPLIT" ? "bg-emerald-500/15 border-emerald-400 text-white" : "bg-[#070C18] border-white/10 text-slate-400"}`}
+                        >
+                          <strong>Split Interno</strong>
+                        </button>
+                        <button
+                          onClick={() => setBarbellMode("EXTRA")}
+                          className={`p-3 rounded-xl border text-left text-xs ${barbellMode === "EXTRA" ? "bg-indigo-500/15 border-indigo-400 text-white" : "bg-[#070C18] border-white/10 text-slate-400"}`}
+                        >
+                          <strong>Core + Flip Extra</strong>
+                        </button>
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-xs mb-1">
+                          <span className="text-slate-400">Capitale Base</span>
+                          <span className="font-mono font-bold text-emerald-400">{formatEur(barbellCapital, 0)}</span>
+                        </div>
+                        <input type="range" min="500" max="10000" step="250" value={barbellCapital} onChange={(e) => setBarbellCapital(Number(e.target.value))} className="w-full aura-slider" />
+                      </div>
+                      <div className="flex gap-2">
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <button
+                            key={n}
+                            onClick={() => setBarbellTickets(n)}
+                            className={`flex-1 py-2 rounded-xl font-mono text-xs ${barbellTickets === n ? "bg-amber-500 text-slate-950 font-bold" : "bg-[#070C18] text-slate-400 border border-white/10"}`}
+                          >
+                            {n}×50€
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-6 bg-[#070C18] rounded-2xl p-6 border border-white/10 space-y-4 font-mono">
+                      <div className="flex justify-between text-xs">
+                        <span className="text-slate-400 font-sans">Ripartizione Totale</span>
+                        <span className="font-bold text-white">{formatEur(totalCommittedEur, 0)}</span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+                          <span className="text-[11px] font-sans text-slate-400 block">Quota Core</span>
+                          <span className="text-xl font-extrabold text-emerald-400">{formatEur(coreAllocationEur, 0)}</span>
+                        </div>
+                        <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25">
+                          <span className="text-[11px] font-sans text-slate-400 block">Rischio Max Flip ({maxAggressiveRiskPct.toFixed(1)}%)</span>
+                          <span className="text-xl font-extrabold text-amber-400">{formatEur(flipAllocationEur, 0)}</span>
+                        </div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex justify-between items-center text-xs">
+                        <span className="font-sans text-slate-300">Valore atteso quota Flip (media storica fascia)</span>
+                        <span className="font-bold text-indigo-300 text-base">{formatEur(expectedFlipValueCurrentBand, 0)}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* =============================================================== */}
+            {/* 6. SICUREZZA, TUTELA IP & HIGH-WATER MARK (HWM)                 */}
+            {/* =============================================================== */}
+            <section id="rischio-hwm" className="py-14 sm:py-20 border-b border-white/[0.06]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-3xl mb-10">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-400 mb-2">
+                    <span>06 · ALLINEAMENTO DI INTERESSI, HWM &amp; TUTELA IP</span>
+                  </div>
+                  <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                    Meccanismo High-Water Mark (HWM) &amp; Le 4 Verità Oneste
+                  </h2>
+                </div>
+
+                {/* HWM Diagram */}
+                <div className="glass-card rounded-2xl p-6 sm:p-8 mb-8">
+                  <h3 className="text-lg sm:text-xl font-bold text-white mb-3">
+                    Come funziona la Performance Fee con High-Water Mark (HWM)
+                  </h3>
+                  {showSimple && (
+                    <SimpleGuideBox title="La Regola d'Oro" className="mb-6">
+                      <strong>Se il conto scende e poi torna in pari non paghi nulla (0 €).</strong> La commissione di performance si applica solo ed esclusivamente quando il saldo netto supera il tuo record personale precedente.
+                    </SimpleGuideBox>
+                  )}
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div className="lg:col-span-7 bg-[#070B16] rounded-2xl p-4 border border-white/10">
+                      <svg viewBox="0 0 640 245" className="w-full h-auto select-none">
+                        <line x1="55" y1="195" x2="610" y2="195" stroke="rgba(255,255,255,0.08)" />
+                        <line x1="55" y1="115" x2="610" y2="115" stroke="#6366F1" strokeWidth="1.5" strokeDasharray="6 4" />
+                        <text x="48" y="199" textAnchor="end" fill="#94A3B8" fontSize="11" fontFamily="JetBrains Mono">1.000 €</text>
+                        <text x="48" y="119" textAnchor="end" fill="#818CF8" fontSize="11" fontWeight="bold" fontFamily="JetBrains Mono">1.300 €</text>
+                        <text x="48" y="54" textAnchor="end" fill="#34D399" fontSize="11" fontWeight="bold" fontFamily="JetBrains Mono">1.500 €</text>
+                        <rect x="230" y="96" width="185" height="18" rx="4" fill="#1E1B4B" stroke="#6366F1" strokeWidth="1" />
+                        <text x="322" y="108" textAnchor="middle" fill="#A5B4FC" fontSize="9.5" fontFamily="JetBrains Mono" fontWeight="bold">ASTICELLA HWM A 1.300 €</text>
+                        <path d="M 65,195 L 200,115 L 320,155 L 445,115 L 580,50" fill="none" stroke="#10B981" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <circle cx="200" cy="115" r="7" fill="#10B981" stroke="#FFFFFF" strokeWidth="2" />
+                        <circle cx="320" cy="155" r="6" fill="#EF4444" stroke="#FFFFFF" strokeWidth="2" />
+                        <text x="320" y="182" textAnchor="middle" fill="#FCA5A5" fontSize="10" fontFamily="JetBrains Mono" fontWeight="bold">DRAWDOWN: 0 € FEE</text>
+                        <circle cx="445" cy="115" r="6" fill="#6366F1" stroke="#FFFFFF" strokeWidth="2" />
+                        <text x="445" y="138" textAnchor="middle" fill="#C7D2FE" fontSize="10" fontFamily="JetBrains Mono" fontWeight="bold">RECUPERO: 0 € FEE</text>
+                        <circle cx="580" cy="50" r="7" fill="#10B981" stroke="#FFFFFF" strokeWidth="2" />
+                        <text x="530" y="36" textAnchor="middle" fill="#34D399" fontSize="10.5" fontWeight="bold">Fee solo sopra 1.300 €</text>
+                      </svg>
+                    </div>
+
+                    <div className="lg:col-span-5 space-y-3 text-xs text-slate-300">
+                      <div className="p-4 rounded-xl bg-[#070C18] border border-emerald-500/30">
+                        <strong className="text-emerald-400 block mb-1">1. Nuovo Record (1.000 € → 1.300 €)</strong>
+                        Fee applicata sui 300 € di nuovo profitto netto. HWM fissato a 1.300 €.
+                      </div>
+                      <div className="p-4 rounded-xl bg-[#070C18] border border-rose-500/30">
+                        <strong className="text-rose-400 block mb-1">2. Drawdown &amp; Recupero (1.300 € → 1.150 € → 1.300 €)</strong>
+                        Sia nella discesa sia nella risalita fino a 1.300 € paghi <strong>0,00 € di fee</strong>.
+                      </div>
+                      <div className="p-4 rounded-xl bg-[#070C18] border border-indigo-500/30">
+                        <strong className="text-indigo-300 block mb-1">3. Tutela della Proprietà Intellettuale</strong>
+                        Questo portale pubblica esclusivamente rendimenti NAV mensili aggregati (aggiornati settimanalmente) a tutela della proprietà intellettuale del motore proprietario.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 4 Honest Truths */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="glass-card rounded-2xl p-5 border-l-4 border-l-amber-500">
+                    <div className="text-xs font-mono text-amber-400 font-bold mb-1">VERITÀ 01 · DRAWDOWN</div>
+                    <h4 className="text-base font-bold text-white mb-2">Esistono mesi negativi</h4>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      Il Max Drawdown mensile storico sul ciclo completo è stato del <strong className="text-amber-300 font-mono">{formatPct(fullKpis.maxDrawdownPct, 1, false)}</strong> (contro il <strong className="text-rose-400 font-mono">{formatPct(fullKpis.btcMaxDrawdownPct, 1, false)}</strong> di Bitcoin).
+                    </p>
+                  </div>
+                  <div className="glass-card rounded-2xl p-5 border-l-4 border-l-indigo-500">
+                    <div className="text-xs font-mono text-indigo-400 font-bold mb-1">VERITÀ 02 · ONDE</div>
+                    <h4 className="text-base font-bold text-white mb-2">Non è una rendita fissa</h4>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      I grandi profitti arrivano a ondate durante i trend direzionali di mercato, mai come percentuale fissa mensile.
+                    </p>
+                  </div>
+                  <div className="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-500">
+                    <div className="text-xs font-mono text-emerald-400 font-bold mb-1">VERITÀ 03 · CUSTODIA</div>
+                    <h4 className="text-base font-bold text-white mb-2">Capitale sempre tuo</h4>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      I fondi restano sempre sul Conto Personale del Cliente, prelevabili o scollegabili in qualsiasi momento.
+                    </p>
+                  </div>
+                  <div className="glass-card rounded-2xl p-5 border-l-4 border-l-teal-500">
+                    <div className="text-xs font-mono text-teal-400 font-bold mb-1">VERITÀ 04 · ORIZZONTE</div>
+                    <h4 className="text-base font-bold text-white mb-2">Minimo 6–12 mesi</h4>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      Per permettere alla statistica asimmetrica di esprimersi occorre un orizzonte di almeno 6–12 mesi.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* =============================================================== */}
+            {/* 7. FAQ & FOOTER DISCLAIMER                                      */}
+            {/* =============================================================== */}
+            <section id="faq" className="py-14 sm:py-20">
+              <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center mb-10">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-400 mb-2">
+                    <span>07 · DOMANDE FREQUENTI</span>
+                  </div>
+                  <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">FAQ</h2>
+                </div>
+
+                <div className="space-y-3">
+                  {[
+                    {
+                      q: "1. Devo seguire i mercati o inserire operazioni manualmente?",
+                      a: "No. L'Infrastruttura di Esecuzione Automatizzata 24/7 gestisce ogni fase in totale autonomia direttamente sul tuo conto personale."
+                    },
+                    {
+                      q: "2. Posso perdere più di quanto deposito?",
+                      a: "No. Il conto opera con protezione da saldo negativo: il rischio è sempre circoscritto al capitale allocato su quel conto."
+                    },
+                    {
+                      q: "3. Cosa succede se Bitcoin crolla del 50% o più?",
+                      a: "A differenza di chi tiene fermo Bitcoin, il motore quantitativo può invertire l'esposizione in Regime Difensivo (Short), generando profitto durante i ribassi strutturali."
+                    },
+                    {
+                      q: "4. Ci sono costi fissi o abbonamenti?",
+                      a: "Zero costi fissi (0 €). Si applica esclusivamente una Performance Fee con High-Water Mark sui nuovi profitti netti oltre il record precedente."
+                    },
+                    {
+                      q: "5. Perché non sono elencate le singole operazioni giornaliere?",
+                      a: "Come prassi standard dei fondi quantitativi, il sito pubblico espone esclusivamente rendimenti mensili aggregati aggiornati settimanalmente per proteggere la proprietà intellettuale del modello."
+                    }
+                  ].map((item, idx) => {
+                    const isOpen = openFaq === idx;
+                    return (
+                      <div key={idx} className="glass-card rounded-2xl overflow-hidden">
+                        <button
+                          onClick={() => setOpenFaq(isOpen ? null : idx)}
+                          className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-white/[0.02] transition"
+                        >
+                          <span className="font-bold text-sm sm:text-base text-white">{item.q}</span>
+                          <span className="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center text-emerald-400 shrink-0 font-mono">
+                            {isOpen ? "−" : "+"}
+                          </span>
+                        </button>
+                        {isOpen && (
+                          <div className="px-6 pb-5 pt-1 text-sm text-slate-300 leading-relaxed border-t border-white/[0.06]">
+                            {item.a}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          </main>
+
+          <footer className="bg-[#04070F] border-t border-white/[0.08] py-10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
+                    <span className="font-mono font-extrabold text-xs text-emerald-400">AQ</span>
+                  </div>
+                  <div>
+                    <span className="font-bold text-white text-sm">BTC AURA QUANT</span>
+                    <span className="text-xs text-slate-500 block">Sistema Quantitativo Automatizzato su Bitcoin</span>
+                  </div>
+                </div>
+                <div className="text-xs font-mono text-slate-500">
+                  Dati Mensili Aggregati · Aggiornato al {updatedDateIt} {isLiveSynced ? "(Live Sync)" : ""}
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] text-[11px] text-slate-400 leading-relaxed">
+                <strong className="text-slate-300">Disclaimer sui Rischi:</strong> Materiale esclusivamente informativo ed educativo basato su serie storiche mensili aggregate. I rendimenti passati non costituiscono garanzia di risultati futuri. L'operatività su asset digitali comporta rischi significativi di mercato e oscillazioni del capitale (drawdown). Non costituisce consulenza finanziaria personalizzata né sollecitazione al pubblico risparmio.
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+{
+  "meta": {
+    "modelName": "BTC AURA QUANT",
+    "updatedAt": "2026-12-13T22:42:53Z",
+    "lastClosedDate": "2026-12-12",
+    "updatedDateIt": "12 Dic 2026",
+    "btcStartPrice2020": 7195.24,
+    "dataLagNote": "Dati mensili aggregati (NAV di chiusura periodo) · Aggiornamento automatico settimanale a tutela della proprietà intellettuale.",
+    "aggregateStats": {
+      "winRatePct": 30.2,
+      "winLossRatio": 8.6,
+      "profitFactor": 3.7,
+      "totalMonths": 84
+    }
+  },
+  "months": [
+    {
+      "ym": "2020-01",
+      "botRetPct": 54.262,
+      "btcCloseUsd": 9352.89
+    },
+    {
+      "ym": "2020-02",
+      "botRetPct": -7.9233,
+      "btcCloseUsd": 8523.61
+    },
+    {
+      "ym": "2020-03",
+      "botRetPct": 23.4536,
+      "btcCloseUsd": 6410.44
+    },
+    {
+      "ym": "2020-04",
+      "botRetPct": 38.1321,
+      "btcCloseUsd": 8620.0
+    },
+    {
+      "ym": "2020-05",
+      "botRetPct": 22.3355,
+      "btcCloseUsd": 9448.27
+    },
+    {
+      "ym": "2020-06",
+      "botRetPct": -19.7819,
+      "btcCloseUsd": 9138.55
+    },
+    {
+      "ym": "2020-07",
+      "botRetPct": 37.0468,
+      "btcCloseUsd": 11335.46
+    },
+    {
+      "ym": "2020-08",
+      "botRetPct": 4.7366,
+      "btcCloseUsd": 11649.51
+    },
+    {
+      "ym": "2020-09",
+      "botRetPct": -24.1082,
+      "btcCloseUsd": 10776.59
+    },
+    {
+      "ym": "2020-10",
+      "botRetPct": 76.7171,
+      "btcCloseUsd": 13791.0
+    },
+    {
+      "ym": "2020-11",
+      "botRetPct": 90.9066,
+      "btcCloseUsd": 19695.87
+    },
+    {
+      "ym": "2020-12",
+      "botRetPct": 74.415,
+      "btcCloseUsd": 28923.63
+    },
+    {
+      "ym": "2021-01",
+      "botRetPct": -6.5383,
+      "btcCloseUsd": 33092.98
+    },
+    {
+      "ym": "2021-02",
+      "botRetPct": 73.7515,
+      "btcCloseUsd": 45135.66
+    },
+    {
+      "ym": "2021-03",
+      "botRetPct": 27.3878,
+      "btcCloseUsd": 58740.55
+    },
+    {
+      "ym": "2021-04",
+      "botRetPct": -10.3878,
+      "btcCloseUsd": 57694.27
+    },
+    {
+      "ym": "2021-05",
+      "botRetPct": -11.5779,
+      "btcCloseUsd": 37253.81
+    },
+    {
+      "ym": "2021-06",
+      "botRetPct": 2.9664,
+      "btcCloseUsd": 35045.0
+    },
+    {
+      "ym": "2021-07",
+      "botRetPct": 42.8803,
+      "btcCloseUsd": 41461.83
+    },
+    {
+      "ym": "2021-08",
+      "botRetPct": 23.2168,
+      "btcCloseUsd": 47100.89
+    },
+    {
+      "ym": "2021-09",
+      "botRetPct": -36.5113,
+      "btcCloseUsd": 43824.1
+    },
+    {
+      "ym": "2021-10",
+      "botRetPct": 42.4724,
+      "btcCloseUsd": 61299.8
+    },
+    {
+      "ym": "2021-11",
+      "botRetPct": 2.8569,
+      "btcCloseUsd": 56950.56
+    },
+    {
+      "ym": "2021-12",
+      "botRetPct": 16.8378,
+      "btcCloseUsd": 46216.93
+    },
+    {
+      "ym": "2022-01",
+      "botRetPct": 10.4054,
+      "btcCloseUsd": 38466.9
+    },
+    {
+      "ym": "2022-02",
+      "botRetPct": -22.9821,
+      "btcCloseUsd": 43160.0
+    },
+    {
+      "ym": "2022-03",
+      "botRetPct": -3.4164,
+      "btcCloseUsd": 45510.34
+    },
+    {
+      "ym": "2022-04",
+      "botRetPct": -0.4848,
+      "btcCloseUsd": 37630.8
+    },
+    {
+      "ym": "2022-05",
+      "botRetPct": 12.1799,
+      "btcCloseUsd": 31801.04
+    },
+    {
+      "ym": "2022-06",
+      "botRetPct": 22.0861,
+      "btcCloseUsd": 19942.21
+    },
+    {
+      "ym": "2022-07",
+      "botRetPct": 3.3234,
+      "btcCloseUsd": 23293.32
+    },
+    {
+      "ym": "2022-08",
+      "botRetPct": -17.5495,
+      "btcCloseUsd": 20050.02
+    },
+    {
+      "ym": "2022-09",
+      "botRetPct": -26.3698,
+      "btcCloseUsd": 19422.61
+    },
+    {
+      "ym": "2022-10",
+      "botRetPct": -4.8659,
+      "btcCloseUsd": 20490.74
+    },
+    {
+      "ym": "2022-11",
+      "botRetPct": -12.3187,
+      "btcCloseUsd": 17163.64
+    },
+    {
+      "ym": "2022-12",
+      "botRetPct": -23.8968,
+      "btcCloseUsd": 16542.4
+    },
+    {
+      "ym": "2023-01",
+      "botRetPct": 106.4067,
+      "btcCloseUsd": 23125.13
+    },
+    {
+      "ym": "2023-02",
+      "botRetPct": 0.1392,
+      "btcCloseUsd": 23141.57
+    },
+    {
+      "ym": "2023-03",
+      "botRetPct": 15.1101,
+      "btcCloseUsd": 28465.36
+    },
+    {
+      "ym": "2023-04",
+      "botRetPct": -6.8536,
+      "btcCloseUsd": 29233.21
+    },
+    {
+      "ym": "2023-05",
+      "botRetPct": -16.5353,
+      "btcCloseUsd": 27210.35
+    },
+    {
+      "ym": "2023-06",
+      "botRetPct": 10.2879,
+      "btcCloseUsd": 30472.0
+    },
+    {
+      "ym": "2023-07",
+      "botRetPct": -8.3515,
+      "btcCloseUsd": 29232.25
+    },
+    {
+      "ym": "2023-08",
+      "botRetPct": 11.3159,
+      "btcCloseUsd": 25940.78
+    },
+    {
+      "ym": "2023-09",
+      "botRetPct": -2.7234,
+      "btcCloseUsd": 26962.56
+    },
+    {
+      "ym": "2023-10",
+      "botRetPct": 55.778,
+      "btcCloseUsd": 34639.77
+    },
+    {
+      "ym": "2023-11",
+      "botRetPct": 14.3845,
+      "btcCloseUsd": 37723.96
+    },
+    {
+      "ym": "2023-12",
+      "botRetPct": 18.5915,
+      "btcCloseUsd": 42283.58
+    },
+    {
+      "ym": "2024-01",
+      "botRetPct": -0.8653,
+      "btcCloseUsd": 42580.0
+    },
+    {
+      "ym": "2024-02",
+      "botRetPct": 72.769,
+      "btcCloseUsd": 61130.98
+    },
+    {
+      "ym": "2024-03",
+      "botRetPct": 25.6558,
+      "btcCloseUsd": 71280.01
+    },
+    {
+      "ym": "2024-04",
+      "botRetPct": -10.1898,
+      "btcCloseUsd": 60672.0
+    },
+    {
+      "ym": "2024-05",
+      "botRetPct": -0.4483,
+      "btcCloseUsd": 67540.01
+    },
+    {
+      "ym": "2024-06",
+      "botRetPct": 0.0533,
+      "btcCloseUsd": 62772.01
+    },
+    {
+      "ym": "2024-07",
+      "botRetPct": -4.8679,
+      "btcCloseUsd": 64628.0
+    },
+    {
+      "ym": "2024-08",
+      "botRetPct": -29.2123,
+      "btcCloseUsd": 58973.99
+    },
+    {
+      "ym": "2024-09",
+      "botRetPct": -5.3089,
+      "btcCloseUsd": 63327.59
+    },
+    {
+      "ym": "2024-10",
+      "botRetPct": 9.0713,
+      "btcCloseUsd": 70292.01
+    },
+    {
+      "ym": "2024-11",
+      "botRetPct": 66.913,
+      "btcCloseUsd": 96407.99
+    },
+    {
+      "ym": "2024-12",
+      "botRetPct": -11.9481,
+      "btcCloseUsd": 93576.0
+    },
+    {
+      "ym": "2025-01",
+      "botRetPct": -13.2311,
+      "btcCloseUsd": 102429.56
+    },
+    {
+      "ym": "2025-02",
+      "botRetPct": -0.6939,
+      "btcCloseUsd": 84349.94
+    },
+    {
+      "ym": "2025-03",
+      "botRetPct": 1.6542,
+      "btcCloseUsd": 82550.01
+    },
+    {
+      "ym": "2025-04",
+      "botRetPct": 17.7083,
+      "btcCloseUsd": 94172.0
+    },
+    {
+      "ym": "2025-05",
+      "botRetPct": 20.2377,
+      "btcCloseUsd": 104591.88
+    },
+    {
+      "ym": "2025-06",
+      "botRetPct": -7.4895,
+      "btcCloseUsd": 107146.5
+    },
+    {
+      "ym": "2025-07",
+      "botRetPct": 16.1442,
+      "btcCloseUsd": 115764.08
+    },
+    {
+      "ym": "2025-08",
+      "botRetPct": -2.0846,
+      "btcCloseUsd": 108246.35
+    },
+    {
+      "ym": "2025-09",
+      "botRetPct": -14.4062,
+      "btcCloseUsd": 114048.93
+    },
+    {
+      "ym": "2025-10",
+      "botRetPct": -8.3648,
+      "btcCloseUsd": 109608.01
+    },
+    {
+      "ym": "2025-11",
+      "botRetPct": 16.5695,
+      "btcCloseUsd": 90360.0
+    },
+    {
+      "ym": "2025-12",
+      "botRetPct": 2.0026,
+      "btcCloseUsd": 87648.22
+    },
+    {
+      "ym": "2026-01",
+      "botRetPct": 8.2494,
+      "btcCloseUsd": 78741.09
+    },
+    {
+      "ym": "2026-02",
+      "botRetPct": 11.7746,
+      "btcCloseUsd": 66973.26
+    },
+    {
+      "ym": "2026-03",
+      "botRetPct": -31.6995,
+      "btcCloseUsd": 68284.48
+    },
+    {
+      "ym": "2026-04",
+      "botRetPct": 31.8057,
+      "btcCloseUsd": 76346.57
+    },
+    {
+      "ym": "2026-05",
+      "botRetPct": 6.0792,
+      "btcCloseUsd": 73674.39
+    },
+    {
+      "ym": "2026-06",
+      "botRetPct": 18.7733,
+      "btcCloseUsd": 58624.71
+    },
+    {
+      "ym": "2026-07",
+      "botRetPct": -11.4011,
+      "btcCloseUsd": 62887.88
+    },
+    {
+      "ym": "2026-08",
+      "botRetPct": 59.9467,
+      "btcCloseUsd": 78581.29
+    },
+    {
+      "ym": "2026-09",
+      "botRetPct": 14.2365,
+      "btcCloseUsd": 83623.6
+    },
+    {
+      "ym": "2026-10",
+      "botRetPct": -1.65,
+      "btcCloseUsd": 77582.02,
+      "isCurrentMonth": false
+    },
+    {
+      "ym": "2026-11",
+      "botRetPct": 21.26,
+      "btcCloseUsd": 59612.76,
+      "isCurrentMonth": false
+    },
+    {
+      "ym": "2026-12",
+      "botRetPct": 11.7,
+      "btcCloseUsd": 47828.17,
+      "isCurrentMonth": true
+    }
+  ]
+}
