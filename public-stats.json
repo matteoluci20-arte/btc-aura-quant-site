@@ -1,9 +1,9 @@
 {
   "meta": {
     "modelName": "BTC AURA QUANT",
-    "updatedAt": "2026-12-13T23:19:06Z",
-    "lastClosedDate": "2026-12-12",
-    "updatedDateIt": "12 Dic 2026",
+    "updatedAt": "2026-12-21T01:02:23Z",
+    "lastClosedDate": "2026-12-20",
+    "updatedDateIt": "20 Dic 2026",
     "btcStartPrice2020": 7195.24,
     "dataLagNote": "Dati mensili aggregati (NAV di chiusura periodo) · Aggiornamento automatico settimanale a tutela della proprietà intellettuale.",
     "aggregateStats": {
@@ -514,8 +514,8 @@
     },
     {
       "ym": "2026-12",
-      "botRetPct": 11.7,
-      "btcCloseUsd": 47625.38,
+      "botRetPct": 12.85,
+      "btcCloseUsd": 46442.97,
       "isCurrentMonth": true
     }
   ]
